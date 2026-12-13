@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#cfed79"/>
+  <ellipse cx="32" cy="34" rx="32" ry="9" transform="rotate(-30 32 34)" stroke="#546724" stroke-width="2" fill="none"/>
+  <text x="6" y="44" font-family="Arial,sans-serif" font-size="38" font-weight="900" font-style="italic" letter-spacing="-4" fill="#313332">YK</text>
+</svg>

@@ -1,0 +1,459 @@
+/* The local Latin subsets and their OFL licenses live in the fonts directory. */
+@font-face {
+  font-family: YKDisplay; font-weight: 800; font-style: italic; font-display: swap;
+  src: url("./fonts/poppins-latin-800-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: YKHand; font-weight: 400; font-display: swap;
+  src: url("./fonts/hurricane-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: YKText; font-weight: 100 1000; font-display: swap;
+  src: url("./fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+}
+
+#yk-studio {
+  --ink: var(--portrait-ink, #313332);
+  --body: var(--portrait-body, #444a47);
+  --leaf: var(--portrait-accent, #546724);
+  --lime: var(--portrait-tint, #c8e664);
+  --blue: var(--portrait-link, #3c6067);
+  --line: color-mix(in srgb, var(--ink) 14%, white);
+  --sage: color-mix(in srgb, var(--leaf) 17%, white);
+  --sky: color-mix(in srgb, var(--blue) 25%, #ecf7ff);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='169' height='169'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23grain)' d='M0 0h169v169H0z'/%3E%3C/svg%3E");
+  --title: YKDisplay, "Arial Black", sans-serif;
+  --hand: YKHand, "Segoe Script", cursive;
+  --prism: .30;
+  container-type: inline-size;
+  color-scheme: light;
+  max-width: 1220px;
+  margin: auto;
+  background: #fff;
+  color: var(--ink);
+  font: 400 16px/1.5 YKText, "Malgun Gothic", sans-serif;
+  text-align: left;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#yk-studio * { box-sizing: border-box; }
+#yk-studio [hidden] { display: none !important; }
+#yk-studio :is(h1,h2,h3,p,figure,ol) { margin: 0; padding: 0; }
+#yk-studio button, #yk-studio a {
+  font: inherit; text-decoration: none; color: inherit; background: transparent;
+  border: 0; padding: 0; border-radius: 0; box-shadow: none; cursor: pointer; min-height: 44px;
+}
+#yk-studio :is(button,a):focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+#yk-studio .yk-film {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: 0 6%; background: #fff;
+}
+/* Soft spectral arc and a second, narrower beam from the edge of the window. */
+#yk-studio .yk-film::before {
+  content:""; position:absolute; pointer-events:none;
+  z-index: -1;
+  inset: 0;
+  opacity: var(--prism);
+  background:
+    radial-gradient(ellipse 105% 154% at 77% -54%,
+      transparent 62%, #f6a6f02b 68%, #908ffc50 70.2%, #6ec7ff80 72.4%,
+      #70ecce85 74%, #dafa8988 76.3%, #ffe79caa 78%, #ffb99773 80%,
+      #ff8eaa45 82%, transparent 88%),
+    linear-gradient(125deg, transparent 52%, #ffa99766 57%, #ffe6868c 58%,
+      #acfba368 59%, #8eeafdb0 60%, #989cff7c 61%, #ebaff16b 62%, transparent 66%);
+  mask-image: radial-gradient(ellipse 42% 66% at 0% 20%, black 10%, transparent 98%),
+    radial-gradient(ellipse 34% 58% at 46% 93%, black 14%, transparent 100%),
+    radial-gradient(ellipse 41% 30% at 82% 7%, #000b, transparent 96%);
+  filter: blur(6px);
+}
+#yk-studio .exposure::after {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  opacity: var(--prism);
+  background:
+    radial-gradient(ellipse 61% 47% at 100% 0, #fffbc69e 0, #ffc7ba4a 43%, transparent 80%),
+    linear-gradient(125deg, transparent 21%, #ff897a35 27%, #ffd88090 29%,
+      #adffad83 31%, #70d2ff9e 33%, #9583fa66 35%, transparent 40%),
+    linear-gradient(49deg, transparent 14%, #a187fa5c 18%, #71e3fa96 19%, #9efda080 20%,
+      #fffda891 21.3%, #ff887b73 22.4%, transparent 26%);
+  mask-image: radial-gradient(ellipse 74% 29% at 72% 2%, black 12%, transparent),
+    radial-gradient(ellipse 70% 39% at 13% 97%, #000b, transparent);
+  filter: blur(3px);
+  mix-blend-mode: screen;
+}
+
+/* One restrained header and a two-layer cover title. */
+#yk-studio header, #yk-studio footer, #yk-studio nav, #yk-studio .links,
+#yk-studio .post-head, #yk-studio .post-foot {
+  display: flex; align-items: center; justify-content: space-between;
+}
+#yk-studio header { padding: 15px 0; border-bottom: 1px solid var(--line); }
+#yk-studio .monogram {
+  position: relative; isolation: isolate; padding-right: 5px;
+  font: italic 800 29px/1 var(--title); letter-spacing: -.09em;
+}
+#yk-studio .monogram::after {
+  content: ""; position: absolute; top: 42%; left: -13%; width: 120%; height: 32%;
+  border: 1.5px solid var(--leaf); border-radius: 100%; transform: rotate(-25deg); z-index: -1;
+}
+#yk-studio .menu-toggle { display: none; }
+#yk-studio nav { gap: 1.75cqw; flex-wrap: wrap; }
+#yk-studio nav button {
+  position: relative; font-weight: 560; font-size: clamp(.875rem, 1.3cqw, 1rem);
+  white-space: nowrap;
+}
+#yk-studio nav button[aria-pressed=true] { font-weight: 800; }
+#yk-studio nav button[aria-pressed=true]::before, #yk-studio .study-link::before {
+  content: ""; position: absolute; z-index: -1; left: -.15em; right: -.16em;
+  top: 53%; height: .59em; background: var(--lime); opacity: .84;
+  transform: rotate(-1.2deg); clip-path: polygon(0 10%,99% 0,100% 91%,50% 97%,1% 100%);
+}
+#yk-studio nav button:hover, #yk-studio .links :is(button,a):hover { color: var(--leaf); }
+#yk-studio .spread {
+  display: grid; grid-template-columns: 55% 39%; gap: 6%; align-items: center;
+  min-height: 54cqw; padding: clamp(45px, 5.7cqw, 80px) 1.2% clamp(42px, 5.5cqw, 72px) 0;
+}
+#yk-studio .lockup { position: relative; isolation: isolate; padding-top: .81em; font-size: 8.05cqw; }
+#yk-studio .script {
+  position: absolute; left: .19em; top: -.13em; z-index: -1;
+  font: 400 1.51em/1 var(--hand); white-space: nowrap;
+  transform: rotate(-7deg); color: var(--lime); user-select: none;
+}
+#yk-studio h1, #yk-studio h2 {
+  font: italic 800 1em/1 var(--title); letter-spacing: -.053em; word-spacing: .12em; white-space: nowrap;
+  color: var(--ink); margin-left: -.035em;
+}
+#yk-studio .kicker {
+  font-weight: 620; font-size: clamp(11px, 1.32cqw, 15px); letter-spacing: .21em;
+  color: var(--leaf); text-transform: uppercase; margin: 1.1em 0 2.45em;
+}
+#yk-studio .kicker span { margin: 0 .28em; }
+#yk-studio .question { max-width: 29ch; font-size: clamp(20px, 2.64cqw, 32px); font-weight: 650; line-height: 1.25; letter-spacing: -.04em; text-wrap: pretty; }
+#yk-studio .question mark { white-space: nowrap; }
+#yk-studio mark {
+  color: inherit; padding: 0 .1em; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  background: linear-gradient(transparent 50%, var(--sage) 50% 94%, transparent 94%);
+}
+#yk-studio .body-copy {
+  font-size: clamp(15px, 1.85cqw, 21px); color: var(--body); margin-top: 1em;
+  max-width: 39ch; line-height: 1.55; text-wrap: pretty;
+}
+#yk-studio .links { justify-content: flex-start; gap: 2em; margin-top: 2.1cqw; font-size: clamp(14px,1.6cqw,17px); }
+#yk-studio .links :is(button,a) { display: inline-flex; gap: .6em; align-items: center; font-weight: 750; }
+#yk-studio .links .study-link { position: relative; }
+#yk-studio .links a { color: var(--blue); gap: .22em; }
+#yk-studio .links span { font-size: 1.26em; }
+#yk-studio footer {
+  padding: 17px 0; gap: 6px 18px; flex-wrap: wrap; border-top: 1px solid var(--line);
+  color: var(--body); font-size: clamp(12px,1.42cqw,16px); font-weight: 500;
+}
+#yk-studio footer span:last-child { font: 400 29px/1 var(--hand); color: var(--leaf); transform: rotate(-5deg); }
+
+/* Tape is clipped at both ends. Texture belongs to the tape, leaving the sheet white. */
+#yk-studio .print, #yk-studio .post {
+  position: relative; padding: 1.22cqw; background: white;
+  box-shadow: 0 0 0 1px #232b2410, 2px 3px 6px #25271910, 6px 13px 24px -7px #292b202b;
+  transform: rotate(2.35deg);
+}
+#yk-studio :is(.print,.post)::before, #yk-studio .print::after {
+  content: ""; position: absolute; width: 38%; height: 7.7%; z-index: 2;
+  background: var(--grain), var(--sky); background-blend-mode: soft-light;
+  opacity: .78; pointer-events: none; transform: rotate(-35deg);
+  left: -10%; top: 2%;
+  clip-path: polygon(1% 0,100% 2%,98.5% 10%,100% 17%,98% 28%,100% 39%,98% 51%,100% 61%,98% 75%,100% 84%,98.5% 92%,100% 100%,0 98%,1% 88%,0 78%,1.8% 68%,0 58%,2% 49%,0 38%,1% 27%,0 15%,2% 10%);
+}
+#yk-studio .print::after {
+  top: auto; left: auto; bottom: 4%; right: -10%; transform: rotate(-39deg);
+  background-color: var(--sage);
+}
+#yk-studio .exposure { position: relative; overflow: hidden; }
+#yk-studio .exposure :is(img,button) { width: 100%; display: block; aspect-ratio: 4/5; }
+#yk-studio .exposure img { object-fit: cover; object-position: var(--focus,50%) var(--crop,39%); }
+#yk-studio .exposure .choose { background: var(--sage); font-weight: 600; }
+#yk-studio .exposure img:not([src]), #yk-studio img[src] + .choose { display: none; }
+#yk-studio .print figcaption {
+  text-align: center; font: 400 clamp(29px,3.7cqw,46px)/1.1 var(--hand);
+  padding-top: .32em; color: var(--ink);
+}
+
+/* Research notes use square illustrations and captions. */
+#yk-studio #research { row-gap: clamp(36px, 5cqw, 70px); padding-right: 0; }
+#yk-studio #research .lockup { font-size: 7.4cqw; }
+#yk-studio #research .script { font-size: 1.32em; top: -.05em; }
+#yk-studio .topics { margin-top: 3cqw; }
+#yk-studio .topics button {
+  display: block; width: 100%; text-align: left; text-wrap: balance;
+  padding: .87em 0; font-size: clamp(16px, 2.05cqw, 24px); border-top: 1px solid var(--line);
+  font-weight: 560; letter-spacing: -.025em;
+}
+#yk-studio .topics button:has(b) { padding-left: 2.3em; }
+#yk-studio .topics b { float: left; margin: .34em 0 0 -2.55em; font: italic 800 .9em/1 var(--title); color: var(--leaf); }
+#yk-studio .topics button span { box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+#yk-studio .topics button:hover span { color: var(--leaf); }
+#yk-studio .topics [aria-pressed=true] span { background: linear-gradient(transparent 50%, var(--lime) 50% 92%,transparent 92%); font-weight: 800; }
+#yk-studio .work-jump {
+  display: block; text-align: left; font-weight: 680; color: var(--blue); font-size: clamp(14px,1.6cqw,18px);
+  width: 100%; border-top: 1px solid var(--line); padding-top: .7em;
+}
+#yk-studio .work-jump:hover { text-decoration: underline; text-underline-offset: 4px; }
+#yk-studio .post { transform: rotate(1deg); padding-bottom: 0; }
+#yk-studio .post::before { left: 32%; top: -3.8%; background-color: var(--sage); transform: rotate(-4deg); }
+#yk-studio .post-head { padding: 1.4em 0 .85em; font-size: clamp(12px, 1.5cqw, 16px); }
+#yk-studio .post-head span { color: var(--blue); }
+#yk-studio .note-window { overflow: hidden; touch-action: pan-y; user-select: none; }
+#yk-studio .note-track { display: flex; transition: transform .48s cubic-bezier(.2,.72,.24,1); }
+#yk-studio .note-track > * { flex: 0 0 100%; width: 100%; min-width: 0; aspect-ratio: 1; display: block; }
+#yk-studio .post-art {
+  position: relative; overflow: hidden; aspect-ratio: 1; container-type: inline-size;
+  background: radial-gradient(#334d4233 .95px, transparent 1px) center / 14px 14px, var(--sage);
+}
+#yk-studio .planet {
+  position: absolute; inset: 24% 24% auto; aspect-ratio: 1; border-radius: 100%;
+  background: var(--grain),radial-gradient(circle at 24% 18%, var(--lime), var(--leaf) 50%, var(--ink) 85%);
+  background-blend-mode: soft-light;
+}
+#yk-studio .orbit {
+  position: absolute; border: 1px solid; border-radius: 100%; inset: 34% 1%;
+  transform: rotate(-29deg); border-top-color: #ffffffa6;
+}
+#yk-studio .two { transform: rotate(-47deg); opacity: .65; }
+#yk-studio .orbit::before {
+  content: ""; position: absolute; top: 46%; right: -1.8%; width: 4.5%; aspect-ratio: 1;
+  border-radius: 100%; background: var(--ink);
+}
+#yk-studio .post[data-slide="1"] .post-art { background-color: var(--sky); }
+#yk-studio .post[data-slide="1"] .planet { background: var(--grain),radial-gradient(circle at 22% 15%, white, var(--blue) 50%, var(--ink)); }
+#yk-studio .post[data-slide="1"] .one { transform: rotate(18deg); border-style: dashed; }
+#yk-studio .post[data-slide="2"] .post-art { background-color: #f3e8dd; }
+#yk-studio .post[data-slide="2"] .planet { inset: 39% -36% auto; background: var(--grain),radial-gradient(circle at 40% 1%, #eac2a5, #b96752 32%, #683b2d); }
+#yk-studio .post[data-slide="2"] .orbit { inset: -7% 37% 61% 12%; transform: rotate(51deg); border-style: dashed; }
+#yk-studio .post[data-slide="2"] .two { display:none; }
+#yk-studio .art-title { position: absolute; bottom: 0; left: 5%; font: 400 16cqw/1.3 var(--hand); transform: rotate(-6deg); }
+#yk-studio .post[data-slide="2"] .art-title { color: white; }
+#yk-studio .post[data-slide="3"] .post-art { background: var(--grain), var(--sky); background-blend-mode: soft-light; }
+#yk-studio .post[data-slide="3"] .planet { inset: 12% 16% auto; background: radial-gradient(circle at 30% 22%,white,var(--blue) 50%,var(--ink)); }
+#yk-studio .post[data-slide="3"] .two { transform: rotate(28deg); border-style: dashed; }
+#yk-studio .post figcaption { font-size: clamp(14px,1.6cqw,18px); padding-top: .85em; min-height: 5.1em; line-height: 1.4; }
+#yk-studio .post-foot { font-size: 13px; color: var(--leaf); font-weight: 700; }
+#yk-studio .post-foot button { min-width: 44px; font-size: 24px; color: var(--ink); }
+#yk-studio .post-foot .auto { font-size: 13px; font-weight: 650; color: var(--leaf); }
+#yk-studio .counter { margin-right: auto; }
+
+/* Project-specific results reuse the same lists and media as the full archives. */
+#yk-studio #related { grid-column: 1 / -1; min-width: 0; scroll-margin-top: 18px; }
+#yk-studio #project-title {
+  max-width: 46ch; text-wrap: balance; font: 760 clamp(20px,2.7cqw,32px)/1.18 YKText,sans-serif;
+  letter-spacing: -.035em; margin-bottom: .5em;
+}
+#yk-studio .related-controls, #yk-studio .related-controls > div {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 0 clamp(16px, 3cqw, 38px);
+}
+#yk-studio .related-controls { justify-content: space-between; margin-bottom: 8px; }
+#yk-studio .related-controls button {
+  display: inline-flex; align-items: center; gap: .45em; font-weight: 650; font-size: clamp(14px,1.8cqw,19px);
+}
+#yk-studio .related-controls b { color: var(--leaf); font: italic 800 .92em/1 var(--title); }
+#yk-studio .related-controls [aria-pressed=true] {
+  background: linear-gradient(transparent 54%, var(--lime) 54% 78%, transparent 78%);
+  font-weight: 800;
+}
+#yk-studio .related-controls .all-records { display: block; font-size: 14px; color: var(--blue); }
+#yk-studio .related-controls button:hover { color: var(--leaf); }
+#yk-studio .no-records { font-size: clamp(14px,1.6cqw,18px); color: var(--body); }
+#yk-studio .project-info { max-width: 74ch; margin-bottom: 1em; color: var(--body); }
+#yk-studio .project-info strong { color: var(--leaf); }
+#yk-studio .project-info p { margin-top: .5em; }
+
+/* Two small letterpress prints in the same taped-paper style as Research. */
+#yk-studio .activity {
+  display: grid; grid-template-columns: 24% minmax(0,1fr); gap: 7%; align-items: start;
+  padding: clamp(36px, 5cqw, 64px) 2%; border-top: 1px solid var(--line);
+}
+#yk-studio .activity-print {
+  position: relative; aspect-ratio: 1; display: grid; place-items: center; isolation: isolate;
+  transform: rotate(-3deg); box-shadow: 1px 6px 14px #28382324;
+  background: var(--grain), radial-gradient(var(--blue) .6px,transparent 1px) center / 10px 10px,var(--sky);
+  border: clamp(5px, .8cqw, 10px) solid white; color: var(--blue);
+}
+#yk-studio .activity-print::before {
+  position: absolute; content: ""; width: 54%; height: 16%; top: -10%; left: 23%; transform: rotate(6deg);
+  background: var(--grain),var(--sage); opacity: .84; clip-path: polygon(2% 0,100% 0,98% 41%,100% 100%,0 100%,2% 60%,0 40%);
+}
+#yk-studio .activity-print span { font: italic 800 7.4cqw/1 var(--title); letter-spacing: -.11em; transform: rotate(-7deg); }
+#yk-studio .dance .activity-print {
+  transform: rotate(2.5deg); background: var(--grain), radial-gradient(ellipse at 70% 32%,var(--sky),var(--sage) 42%,var(--lime));
+  color: var(--ink);
+}
+#yk-studio .dance .activity-print::before { background-color: var(--sky); transform: rotate(-8deg); }
+#yk-studio .activity .activity-print, #yk-studio .activity .activity-print::before { background-blend-mode: soft-light, normal; }
+#yk-studio .dance .activity-print span { font: 400 5.6cqw/1 var(--hand); letter-spacing: normal; transform: rotate(-14deg); }
+#yk-studio .activity .activity-meta { color: var(--leaf); font-size: max(.875rem,1.5cqw); font-weight: 700; margin-bottom: .55em; }
+#yk-studio .activity h3 { font: italic 800 clamp(24px,3.4cqw,42px)/1.14 var(--title); letter-spacing: -.04em; }
+#yk-studio .activity .activity-role { margin: .55em 0 .85em; font-weight: 680; color: var(--blue); }
+#yk-studio .activity-description p { max-width: 62ch; margin-bottom: .6em; color: var(--body); }
+#yk-studio .activity summary { padding: 12px 0; font-weight: 700; }
+#yk-studio .activity .year h3 { font-size: clamp(23px, 3cqw, 33px); }
+
+/* Printed manuscript list, conference timeline and awards. */
+#yk-studio .archive { padding: 4cqw 0; min-height: 54cqw; }
+#yk-studio .archive .lockup { font-size: clamp(44px, 6.6cqw, 86px); margin-bottom: .55em; }
+#yk-studio ol { list-style: none; }
+#yk-studio .year { display: grid; grid-template-columns: 17% minmax(0,1fr); position: relative; }
+#yk-studio .year h3 {
+  color: color-mix(in srgb, var(--leaf) 67%, var(--blue)); padding-top: 17px;
+  font: italic 800 clamp(26px, 3.9cqw,46px)/1 var(--title); letter-spacing: -.04em;
+}
+#yk-studio .record { padding: 20px 0; }
+#yk-studio .record-body { min-width: 0; }
+#yk-studio .record h4 { margin: 0; color: var(--ink); font: 690 clamp(17px,2.06cqw,23px)/1.29 YKText,sans-serif; letter-spacing: -.024em; text-wrap: pretty; }
+#yk-studio .record p { margin-top: .44em; font-size: clamp(14px,1.6cqw,18px); color: var(--body); line-height: 1.48; }
+#yk-studio .record.open mark { background: linear-gradient(transparent 42%, var(--lime) 42% 95%, transparent 95%); }
+#yk-studio .years a:hover, #yk-studio .paper-actions button:hover { text-decoration: underline; text-underline-offset: 4px; }
+#yk-studio .years:not(.talks) .year, #yk-studio .years:not(.talks) .record + .record { border-top: 1px solid var(--line); }
+#yk-studio .papers .record { padding-bottom: 8px; }
+#yk-studio .paper-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 20px; font-weight: 680; color: var(--blue); font-size: 14px; }
+#yk-studio .paper-actions > * { display: inline-flex; align-items: center; gap: .4em; }
+#yk-studio .paper-actions .reveal { color: var(--leaf); }
+#yk-studio .award-meta {
+  display: flex; flex-wrap: wrap; gap: 2px 16px; align-items: baseline; margin-bottom: .4em;
+  font-size: clamp(.875rem,1.5cqw,1rem); color: var(--blue);
+}
+#yk-studio .award-meta mark { color: var(--ink); font-weight: 750; }
+#yk-studio .years .record p { max-width: 69ch; text-wrap: pretty; }
+#yk-studio .patents .record .patent-number { color: var(--leaf); font-weight: 650; }
+#yk-studio .project-link { text-decoration: underline; text-underline-offset: .23em; }
+#yk-studio .award-meta span, #yk-studio .award-parts span { color: var(--leaf); font-weight: 700; font-variant-numeric: tabular-nums; }
+#yk-studio .years summary { font-size: 14px; font-weight: 680; padding: 12px 0; }
+#yk-studio .award-parts li { display: flex; gap: 4px 16px; flex-wrap: wrap; align-items: baseline; font-size: 14px; padding: 6px 0; }
+#yk-studio .award-parts strong { font-weight: 550; }
+#yk-studio .expand-sign::after { content: "+"; font: 500 1.25em/1 YKText,sans-serif; }
+#yk-studio .pinned .expand-sign::after { content: "−"; }
+#yk-studio .talks .year { --spine: 13.5%; }
+#yk-studio .talks .year::before, #yk-studio .talks .year::after {
+  content: ""; position: absolute; left: var(--spine); transform: translateX(-50%); pointer-events: none;
+}
+#yk-studio .talks .year::before { background: var(--sage); width: 3px; top: 0; bottom: 0; }
+#yk-studio .talks .year:first-child::before { top: 32px; }
+#yk-studio .talks .year::after {
+  width: 16px; height: 16px; border-radius: 50%; background: color-mix(in srgb, var(--leaf) 36%, white);
+  box-shadow: 0 0 0 5px #f0f3ec; top: clamp(23px,1.95cqw + 9px,32px);
+}
+#yk-studio .talks .year:has(.open)::after { background: var(--lime); }
+#yk-studio .talks .record { display: grid; grid-template-columns: minmax(104px,15%) minmax(0,1fr); gap: .6em; align-items: start; }
+#yk-studio .talk-meta { display: flex; flex-direction: column; align-items: start; }
+#yk-studio :is(.slides-link,.conference-link,.patent-link) { display: inline-flex; align-items: center; color: var(--blue); font-size: 14px; font-weight: 680; white-space: nowrap; }
+#yk-studio .talks time { color: var(--leaf); font: 800 clamp(19px,2.35cqw,28px)/1.16 YKText,sans-serif; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+#yk-studio .talks .reveal { width: 100%; text-align: left; display: flex; align-items: start; gap: 1em; min-height: 0; letter-spacing: inherit; }
+#yk-studio .talks .expand-sign { margin-left: auto; color: var(--leaf); }
+#yk-studio .talks .record p { padding-right: 2em; }
+#yk-studio .fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s ease; }
+#yk-studio .open .fold { grid-template-rows: 1fr; }
+#yk-studio .clip { overflow: hidden; min-height: 0; }
+#yk-studio .preview { margin: 16px 0 4px; background: #101920; }
+#yk-studio .preview canvas { display: block; width: 100%; min-height: 185px; aspect-ratio: 20 / 9; height: auto; }
+#yk-studio .papers .preview { margin: 0 0 12px; max-width: 550px; border: 1px solid var(--line); }
+#yk-studio .player { background: #101920; padding: 0 13px; color: white; display: flex; gap: 10px; align-items: center; font-size: 13px; }
+#yk-studio .play { min-width: 44px; font-weight: 650; color: #d6ed98; }
+#yk-studio .player input { width: 100%; min-width: 0; margin: 0; accent-color: #c4e469; min-height: 40px; }
+#yk-studio .clock { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  #yk-studio .fold, #yk-studio .note-track { transition: none; }
+}
+
+/* Preview controls sit outside the portfolio. */
+#yk-studio #sheet { padding: 10px 6% 18px; font: 14px/1.5 YKText,"Malgun Gothic",sans-serif; border-top: 1px solid var(--line); }
+#yk-studio :is(.controls,.controls label,#modes,.actions) { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+#yk-studio .controls { justify-content: space-between; }
+#yk-studio .controls label { gap: 8px; }
+#yk-studio output { min-width: 4ch; font-variant-numeric: tabular-nums; }
+#yk-studio #prism { accent-color: var(--leaf); width: clamp(84px,15cqw,172px); min-height: 42px; }
+#yk-studio #sheet button[aria-pressed=true] { color: var(--leaf); font-weight: 700; border-bottom: 2px solid; }
+#yk-studio .actions .choose { background: var(--ink); color: white; border-radius: 30px; padding: 0 18px; }
+#yk-studio #palette { display: flex; flex-wrap: wrap; gap: 1px; padding: 13px 0; }
+#yk-studio #palette div { flex: 1 0 15%; font-size: 12px; }
+#yk-studio #palette span { display: block; height: 25px; margin-bottom: 5px; border: 1px solid #0001; }
+#yk-studio code { display: inline-block; font: 13px/1.25 Consolas,monospace; color: var(--body); background: none; padding: 0 0 0 .5em; user-select: all; }
+#yk-studio summary { cursor: pointer; color: var(--blue); font-size: 13px; }
+#yk-studio pre { white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+#yk-studio [role=alert] { padding: 9px 0; font-weight: 600; }
+
+@container (max-width: 1060px) {
+  #yk-studio header { padding: 7px 0; }
+  #yk-studio nav {
+    display: grid; grid-template-columns: repeat(5,max-content); justify-items: start;
+    gap: 0 clamp(16px, 3cqw, 32px);
+  }
+}
+@container (max-width: 780px) {
+  #yk-studio .controls { gap: 6px 12px; }
+  #yk-studio .controls label { order: 3; width: 100%; justify-content: center; }
+  #yk-studio #prism { width: 40%; }
+  #yk-studio code { display: block; padding: 0; }
+}
+@container (max-width: 720px) {
+  #yk-studio header { flex-wrap: wrap; }
+  #yk-studio .menu-toggle { display: flex; align-items: center; gap: 1em; font-weight: 720; }
+  #yk-studio .menu-toggle span { background: linear-gradient(transparent 54%, var(--lime) 54% 90%, transparent 90%); }
+  #yk-studio .menu-toggle i { width: 22px; }
+  #yk-studio .menu-toggle i::before, #yk-studio .menu-toggle i::after {
+    display: block; content: ""; height: 2px; background: currentColor; margin: 5px 0;
+  }
+  #yk-studio .menu-toggle[aria-expanded=true] i::before { transform: translateY(3.5px) rotate(45deg); }
+  #yk-studio .menu-toggle[aria-expanded=true] i::after { transform: translateY(-3.5px) rotate(-45deg); }
+  #yk-studio .menu-toggle[aria-expanded=false] + nav { display: none; }
+  #yk-studio nav {
+    width: 100%; grid-template-columns: 43% 1fr; grid-template-rows: repeat(5,auto);
+    grid-auto-flow: column; gap: 0; padding-top: 8px; margin-top: 6px; border-top: 1px solid var(--line);
+  }
+  #yk-studio nav button { font-size: clamp(.875rem, 3.8cqw, 1rem); white-space: normal; text-align: left; }
+}
+@container (max-width: 650px) {
+  #yk-studio header { padding: 9px 0; }
+  #yk-studio .monogram { font-size: 23px; }
+  #yk-studio .activity { grid-template-columns: 1fr; gap: 26px; padding-inline: 0; }
+  #yk-studio .activity-print { width: 33%; }
+  #yk-studio .activity-print span { font-size: 11cqw; }
+  #yk-studio .dance .activity-print span { font-size: 8cqw; }
+  #yk-studio :is(#extracurricular, #scholarships, #certifications) .lockup { font-size: 10cqw; }
+  #yk-studio .spread { grid-template-columns: minmax(0,1fr); padding: 28px 0 32px; gap: 38px; }
+  #yk-studio .lockup { font-size: 14.65cqw; }
+  #yk-studio .kicker { letter-spacing: .15em; margin: 12px 0 24px; }
+  #yk-studio .question { font-size: clamp(20px,5.5cqw,27px); }
+  #yk-studio .body-copy { margin-top: 10px; font-size: clamp(15px,4cqw,18px); }
+  #yk-studio .print, #yk-studio .post { width: min(91%,390px); justify-self: center; padding: 2.6cqw; }
+  #yk-studio .print figcaption { font-size: clamp(31px,8cqw,42px); }
+  #yk-studio #research .lockup { font-size: 12cqw; }
+  #yk-studio .topics { margin-top: 22px; }
+  #yk-studio .topics button { font-size: 17px; }
+  #yk-studio .related-controls { column-gap: 12px; }
+  #yk-studio .related-controls > div { gap: 16px; }
+  #yk-studio .archive { padding: 28px 0; }
+  #yk-studio .year { display: block; }
+  #yk-studio .record { padding: 13px 0; }
+  #yk-studio .talks .year { --spine: 8px; padding-left: 28px; }
+  #yk-studio .talks .year::after { width: 12px; height: 12px; }
+  #yk-studio .talks .record { display: block; }
+  #yk-studio .talk-meta { flex-direction: row; align-items: center; gap: 0 16px; flex-wrap: wrap; min-height: 36px; }
+  #yk-studio .talks time { font-size: 18px; }
+  #yk-studio .talks .record p { padding-right: 0; }
+  #yk-studio .talks .reveal { min-height: 44px; }
+  #yk-studio .paper-actions { gap: 0 14px; }
+  #yk-studio footer { padding: 12px 0; }
+  #yk-studio footer span:last-child { font-size: 24px; }
+  #yk-studio #palette { row-gap: 13px; }
+  #yk-studio #palette div { flex-basis: 30%; }
+  #yk-studio .controls { font-size: 12px; }
+  #yk-studio #modes, #yk-studio .actions { gap: 10px; }
+  #yk-studio .actions .choose { padding: 0 12px; }
+}
+@container (max-width: 380px) {
+  #yk-studio .all-records span { display: none; }
+}
+
+#yk-studio.published .exposure img { height: auto; }
+#yk-studio.published .post-foot button { font-size: .875rem; }
+#yk-studio.published :is(.record p, .post figcaption, .body-copy, .no-records) { font-size: clamp(1rem, 1.65cqw, 1.2rem); }
+#yk-studio.published .work-jump { text-decoration: underline; text-underline-offset: 4px; }
+#yk-studio.published a:not(.paper-link) { text-decoration: underline; text-underline-offset: .23em; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); }
+#yk-studio.published a:not(.paper-link):hover { text-decoration-color: currentColor; }
+#yk-studio.published .post-head { flex-wrap: wrap; gap: 2px 8px; }
+#yk-studio.published .topics button { min-height: 48px; }
