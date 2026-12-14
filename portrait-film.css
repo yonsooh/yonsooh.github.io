@@ -468,6 +468,19 @@
 #yk-studio .gallery .post-foot button { min-height: 44px; font-size: 21px; }
 #yk-studio .gallery .post-foot .auto { font-size: 14px; }
 #yk-studio .frame-stage { background: white; }
+#yk-studio .media-choices {
+  display: flex; justify-content: center; align-items: center; gap: 0 1em;
+  flex-wrap: wrap; border-bottom: 1px solid var(--line); padding: 0 6px;
+  font-size: clamp(12px, 1.35cqw, 15px);
+}
+#yk-studio .media-choices button {
+  color: var(--blue); font-weight: 600; border-bottom: 3px solid transparent;
+}
+#yk-studio .media-choices button[aria-pressed=true] { border-color: var(--lime); color: var(--ink); font-weight: 750; }
+#yk-studio .media-choices button:hover { color: var(--leaf); }
+#yk-studio .frame-stage video.frame-image { aspect-ratio: 16/9; background: white; }
+#yk-studio .frame-stage video:fullscreen { height: 100%; max-height: none; background: black; }
+#yk-studio .frame-dialog:has(.media-choices) .frame-image { max-height: calc(94dvh - 220px); }
 #yk-studio .frame-zoom {
   position: relative; display: grid; padding: 0; width: 100%; cursor: zoom-in; touch-action: pan-y;
 }

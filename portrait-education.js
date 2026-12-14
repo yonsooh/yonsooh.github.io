@@ -213,9 +213,11 @@ window.PortraitEducation = function (root, records, archives, save) {
     select(keys[0]);
   }
 
-  let active, previewTimer;
+  let active, previewTimer, disposePreview;
   function closePreview() {
     clearTimeout(previewTimer);
+    disposePreview?.();
+    disposePreview = null;
     active?.setAttribute("aria-expanded", "false");
     active = null;
     projectNote.replaceChildren();
@@ -271,8 +273,14 @@ window.PortraitEducation = function (root, records, archives, save) {
       body.append(jump);
     }
     row.append(body);
-    const exampleImage = records.gallery?.[id]?.find(frame => frame.name.endsWith(".webp"));
-    if (exampleImage) {
+    const examples = records.gallery?.[id] || [];
+    const clips = examples.filter(frame => frame.poster);
+    const exampleImage = examples.find(frame => frame.name.endsWith(".webp"));
+    if (clips.length) {
+      const preview = element("figure", "deck");
+      row.append(preview);
+      disposePreview = window.PortraitMedia.mount(preview, clips);
+    } else if (exampleImage) {
       const photo = element("img", "sub-photo");
       photo.src = window.PortraitMedia.base + "media/" + exampleImage.name;
       photo.alt = exampleImage.caption;
@@ -434,5 +442,5 @@ window.PortraitEducation = function (root, records, archives, save) {
   function route() {
     return "/" + current + (section === "all" ? "" : "/" + section);
   }
-  return { show, route, viewer };
+  return { show, route, viewer, closePreview };
 };

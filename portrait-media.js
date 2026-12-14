@@ -24,7 +24,7 @@ window.PortraitMedia = (() => {
     if (!frames?.length) return () => {};
     let pos = start >= 0 && start < frames.length ? start : 0;
     let running = autoplay && options.playing !== false && !motion.matches && frames.length > 1;
-    let timer, current, swipeX, swiped = false;
+    let timer, current, swipeX, swiped = false, releaseVideo;
     const display = node("div", "gallery");
     const stage = node("div", "frame-stage");
     const photo = node("img", "frame-image");
@@ -61,17 +61,29 @@ window.PortraitMedia = (() => {
     auto.className = "auto";
     auto.hidden = !autoplay;
     controls.append(count, prev, auto, next);
-    const videoIndex = frames.findIndex(f => f.name.endsWith(".mp4"));
-    if (videoIndex >= 0) {
-      const watch = button("Watch simulation", "▶ Video", () => {
-        stop();
-        if (pos !== videoIndex) draw(videoIndex);
-        current.play().catch(() => current.focus());
-      });
-      watch.className = "auto";
-      controls.insertBefore(watch, prev);
+    const videos = frames.filter(frame => frame.poster);
+    const firstStill = frames.findIndex(frame => !frame.poster);
+    const choices = node("div", "media-choices");
+    if (videos.length && frames.length > 1) {
+      choices.setAttribute("role", "group");
+      choices.setAttribute("aria-label", "Preview media");
+      for (const frame of videos) {
+        const label = videos.length > 1 ? frame.label : "Simulation";
+        const pick = button(label, label, () => {
+          if (frames[pos] !== frame) step(frames.indexOf(frame) - pos);
+          const video = current;
+          video.play().catch(() => video.focus());
+        });
+        pick.dataset.frame = frames.indexOf(frame);
+        choices.append(pick);
+      }
+      if (firstStill >= 0) {
+        const label = frames.length - videos.length === 1 ? "Figure" : "Slides";
+        choices.append(button(label, label, () => step(firstStill - pos)));
+      }
+      display.append(choices);
     }
-    controls.hidden = frames.length < 2;
+    controls.hidden = videos.length ? frames.length - videos.length < 2 : frames.length < 2;
     const dialog = node("dialog", "frame-dialog");
     dialog.setAttribute("aria-label", "Expanded view");
     const exit = button("Close expanded view", "×", () => dialog.close());
@@ -104,7 +116,7 @@ window.PortraitMedia = (() => {
       auto.textContent = running ? "Pause" : "Play";
       auto.setAttribute("aria-label", auto.textContent + " slideshow");
       count.setAttribute("aria-live", running ? "off" : "polite");
-      if (running) timer = setTimeout(() => {
+      if (running && current === zoom) timer = setTimeout(() => {
         if (!display.isConnected) return;
         const rect = display.getBoundingClientRect();
         if (document.hidden || !rect.width || rect.bottom <= 0 || rect.top >= innerHeight) schedule();
@@ -114,22 +126,72 @@ window.PortraitMedia = (() => {
     }
     function stop() { running = false; schedule(); }
     function step(delta) { running = false; draw(pos + delta); }
+
+    // Start muted only once a preview is on screen. A manual pause persists
+    // when the visitor scrolls away and back. Never skip a playing clip.
+    function simulation(frame, src) {
+      const video = node("video", "frame-image");
+      video.controls = true;
+      video.muted = true;
+      video.playsInline = true;
+      video.preload = "none";
+      video.poster = base + folder + "/" + frame.poster;
+      video.setAttribute("aria-label", frame.caption);
+      video.src = src;
+      let resume = !motion.matches && !dialog.open;
+      let visible = false;
+      function sync() {
+        if (!visible || document.hidden) {
+          if (!video.paused && !video.ended) {
+            resume = true;
+            video.pause();
+          }
+        } else if (resume) {
+          resume = false;
+          video.play().catch(() => {}); // Native controls remain if autoplay is blocked.
+        }
+      }
+      function reduce() {
+        if (!motion.matches) return;
+        resume = false;
+        video.pause();
+        stop();
+      }
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.intersectionRatio >= 0.25;
+        sync();
+      }, { threshold: 0.25 });
+      observer.observe(video);
+      document.addEventListener("visibilitychange", sync);
+      motion.addEventListener("change", reduce);
+      video.onplay = () => { resume = false; };
+      video.onended = () => { if (running && !dialog.open && !document.hidden) draw(pos + 1); };
+      releaseVideo = () => {
+        resume = false;
+        observer.disconnect();
+        document.removeEventListener("visibilitychange", sync);
+        motion.removeEventListener("change", reduce);
+        video.onended = video.onplay = null;
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+      };
+      return video;
+    }
     function draw(index) {
       pos = (index + frames.length) % frames.length;
       const frame = frames[pos];
       stage.classList.remove("magnified");
       if (dialog.open) zoom.setAttribute("aria-label", "Zoom in");
-      stage.querySelector("video")?.pause();
+      releaseVideo?.();
+      releaseVideo = null;
       const src = base + folder + "/" + frame.name;
-      if (frame.name.endsWith(".mp4")) {
-        const video = node("video", "frame-image");
-        video.controls = true;
-        video.playsInline = true;
-        video.preload = "metadata";
-        video.setAttribute("aria-label", frame.caption);
-        video.onplay = stop;
-        video.src = src;
-        current = video;
+      for (const pick of choices.children) {
+        pick.setAttribute("aria-pressed", String(frame.poster ? Number(pick.dataset.frame) === pos : !pick.dataset.frame));
+      }
+      auto.hidden = !autoplay || Boolean(frame.poster);
+      if (frame.poster) {
+        current = simulation(frame, src);
       } else {
         photo.alt = frame.caption;
         photo.src = src;
@@ -165,7 +227,7 @@ window.PortraitMedia = (() => {
     return () => {
       clearTimeout(timer);
       if (dialog.open) dialog.close();
-      stage.querySelector("video")?.pause();
+      releaseVideo?.();
       // Keep the frame at its natural height while the timeline folds shut.
       if (host.closest(".fold")) {
         setTimeout(() => {

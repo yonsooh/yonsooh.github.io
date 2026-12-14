@@ -57,6 +57,7 @@
   }
   function showPage(name, program, work) {
     if (page !== name) archives.close();
+    if (page === "education" && name !== page) education?.closePreview();
     if (education?.viewer.open) education.viewer.close();
     const buttons = every("nav [data-page]");
     page = buttons.some(b => b.dataset.page === name && !b.hidden) ? name : "about";
