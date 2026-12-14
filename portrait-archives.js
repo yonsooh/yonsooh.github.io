@@ -1,5 +1,5 @@
 // No private CV destinations in the reusable demo. Local bundles can supply them.
-window.PortraitArchives = function (root, records, media, motion) {
+window.PortraitArchives = function (root, records, media) {
   "use strict";
   const make = (tag, cls, text) => {
     const node = document.createElement(tag);
@@ -31,12 +31,6 @@ window.PortraitArchives = function (root, records, media, motion) {
   }
   const mouseURL = projectURL("project-mouth-mouse");
   const relatedSections = [...sections, "grants"];
-  const models = {
-    "pub-ime-2027": 1, "talk-ime-2027": 1, "pub-iac-2026": 3,
-    "talk-iac-2026": 3, "talk-aas-2026": 4, "talk-apisat-2025": 0,
-    "pub-aas-2026": 4, "pub-vtdc-taes": 5,
-    "talk-ksas-spring-2026": 3, "talk-ksas-fall-2025": 3
-  };
   let current, pinned = false, pending, leave, dispose;
   function close() {
     clearTimeout(pending);
@@ -74,7 +68,7 @@ window.PortraitArchives = function (root, records, media, motion) {
     trigger.setAttribute("aria-controls", box.id);
     box.inert = true;
     item.addEventListener("pointerenter", e => {
-      if (e.pointerType !== "mouse" || pinned) return;
+      if (e.pointerType !== "mouse" || pinned || root.querySelector(".frame-dialog[open]")) return;
       clearTimeout(pending);
       if (current === row) {
         clearTimeout(leave);
@@ -105,7 +99,7 @@ window.PortraitArchives = function (root, records, media, motion) {
     box.addEventListener("pointerdown", () => { if (current === row) open(row, true); });
   }
   root.addEventListener("keydown", e => {
-    if (e.key !== "Escape" || !current) return;
+    if (e.key !== "Escape" || !current || root.querySelector(".frame-dialog[open]")) return;
     if (current.box.contains(document.activeElement)) current.trigger.focus({ preventScroll: true });
     close();
   });
@@ -113,77 +107,8 @@ window.PortraitArchives = function (root, records, media, motion) {
     if (current && !current.item.contains(e.target)) close();
   });
   document.addEventListener("pointerleave", e => {
-    if (e.pointerType === "mouse" && !pinned) close();
+    if (e.pointerType === "mouse" && !pinned && !root.querySelector(".frame-dialog[open]")) close();
   });
-
-  function chart(canvas, model) {
-    const observer = new ResizeObserver(() => media.graph(canvas, model));
-    observer.observe(canvas.parentElement);
-    media.graph(canvas, model);
-    return () => observer.disconnect();
-  }
-  function simulation(host, canvas, model) {
-    const controls = make("div", "player");
-    const toggle = make("button", "play");
-    const track = make("input");
-    const clock = make("span", "clock");
-    track.type = "range";
-    track.min = "0"; track.max = String(media.duration); track.step = "0.01";
-    track.setAttribute("aria-label", "Simulation time in seconds");
-    controls.append(toggle, track, clock);
-    host.append(controls);
-    let time = 0, previous, frameId, running = false, visible = false;
-    let draw = media.scene(canvas, model);
-    function paint() {
-      draw(time);
-      track.value = time;
-      clock.textContent = Math.floor(time) + " / " + media.duration + " s";
-    }
-    function tick(now) {
-      if (!running || !visible) return;
-      time = Math.min(media.duration, time + (now - (previous ?? now))/1000);
-      previous = now;
-      paint();
-      if (time < media.duration) frameId = requestAnimationFrame(tick);
-      else setPlaying(false);
-    }
-    function setPlaying(value) {
-      cancelAnimationFrame(frameId);
-      previous = null;
-      running = value;
-      if (running && time >= media.duration) time = 0;
-      toggle.textContent = running ? "Pause" : time >= media.duration ? "Replay" : "Play";
-      if (running && visible) frameId = requestAnimationFrame(tick);
-    }
-    const pause = () => { if (motion.matches || document.hidden) setPlaying(false); };
-    document.addEventListener("visibilitychange", pause);
-    motion.addEventListener("change", pause);
-    toggle.addEventListener("click", () => setPlaying(!running));
-    track.addEventListener("input", () => {
-      time = track.valueAsNumber;
-      setPlaying(false);
-      paint();
-    });
-    const resize = new ResizeObserver(() => { draw = media.scene(canvas, model); paint(); });
-    resize.observe(canvas.parentElement);
-    const visibility = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      previous = null;
-      cancelAnimationFrame(frameId);
-      if (visible && running) frameId = requestAnimationFrame(tick);
-    });
-    visibility.observe(canvas);
-    paint();
-    setPlaying(!motion.matches);
-    return () => {
-      setPlaying(false);
-      visibility.disconnect();
-      resize.disconnect();
-      document.removeEventListener("visibilitychange", pause);
-      motion.removeEventListener("change", pause);
-      controls.remove();
-    };
-  }
 
   function resourceLink(link, label, context, cls) {
     const a = make("a", cls, root.classList.contains("published") ? label : label + " ↗");
@@ -252,7 +177,7 @@ window.PortraitArchives = function (root, records, media, motion) {
     const links = (entry.links || []).filter(link => /^https:\/\//i.test(link.url));
     if (section !== "papers" && section !== "talks") return addRecord(list, section, entry, links);
     const talk = section === "talks";
-    const model = entry.model ?? models[entry.id] ?? 0;
+    const frames = archive.gallery?.[entry.id];
     const item = make("li", "record");
     const body = make("div", "record-body");
     const trigger = make("button", "reveal");
@@ -296,15 +221,18 @@ window.PortraitArchives = function (root, records, media, motion) {
     box.id = id;
     const clip = make("div", "clip");
     const host = make("figure", "preview");
-    const canvas = make("canvas");
-    canvas.setAttribute("role", "img");
-    host.append(canvas);
     clip.append(host);
     box.append(clip);
     body.append(box);
     item.append(body);
     list.append(item);
-    wire({ item, trigger, box, mount: () => talk ? simulation(host, canvas, model) : chart(canvas, model) });
+    if (frames?.length) {
+      wire({ item, trigger, box, mount: () => media.mount(host, frames, { autoplay: talk }) });
+    } else {
+      if (talk) heading.textContent = entry.title;
+      else trigger.remove();
+      box.remove();
+    }
   }
 
   function render(list, section, entries) {
@@ -410,7 +338,7 @@ window.PortraitArchives = function (root, records, media, motion) {
     info.replaceChildren();
     info.hidden = !project?.description;
     if (!info.hidden) {
-      info.append(make("strong", "", [project.date, project.role, "Mission concept and simulation"].join(" · ")),
+      info.append(make("strong", "", [project.date, project.role].join(" · ")),
         make("p", "", project.description));
     }
     const matches = {};
@@ -429,7 +357,7 @@ window.PortraitArchives = function (root, records, media, motion) {
     }
     related.querySelector(".related-controls").hidden = !selected;
     related.querySelector(".all-records").hidden = !sections.includes(selected);
-    related.querySelector(".no-records").hidden = Boolean(selected);
+    related.querySelector(".no-records").hidden = Boolean(selected || project?.description);
     results.hidden = !selected;
     jump.hidden = !selected;
     if (selected) {

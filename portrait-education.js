@@ -140,34 +140,36 @@ window.PortraitEducation = function (root, records, archives, save) {
   const icon = id => icons.querySelector('[data-icon="' + id + '"]').cloneNode(true);
   const published = root.classList.contains("published");
 
+  const assignments = [
+    "Pseudo-random numbers", "Gaussian random numbers", "Interpolation", "2D interpolation and sampling",
+    "Anti-aliasing and Fourier series", "Upscaling and Fourier transforms", "Fast Fourier transforms",
+    "Chi-square fitting", "Optimization I", "Optimization II", "Runge–Kutta methods and root finding",
+    "Student’s t-test"
+  ];
   function coursework(panel, key) {
     const slides = programs[current].slides?.[key] || [];
+    if (!slides.length) return;
     const frame = element("figure", "deck");
-    if (!slides.length) {
-      frame.append(icon(key), element("figcaption", "", "Presentation slides coming soon"));
-    } else {
-      const img = element("img", "");
-      const pager = element("figcaption", "");
-      const prev = element("button", "", "←");
-      const next = element("button", "", "→");
-      const count = element("span", "");
-      count.setAttribute("aria-live", "polite");
-      let pos = 0;
-      function draw(change) {
-        pos = (pos + change + slides.length) % slides.length;
-        img.src = (published ? "./" : "https://yonsooh.github.io/") + "coursework/" + slides[pos];
-        count.textContent = (pos + 1) + " / " + slides.length;
-        img.alt = records.campus[key].title + " · Slide " + (pos + 1);
-      }
-      prev.setAttribute("aria-label", "Previous slide");
-      next.setAttribute("aria-label", "Next slide");
-      prev.onclick = () => draw(-1);
-      next.onclick = () => draw(1);
-      pager.append(prev, count, next);
-      pager.hidden = slides.length < 2;
-      frame.append(img, pager);
-      draw(0);
-    }
+    const title = records.campus[key].title;
+    const render = (names, label) => {
+      const frames = names.map((name, i) => ({ name, caption: label + " · Slide " + (i + 1) }));
+      window.PortraitMedia.mount(frame, frames, { folder: "coursework" });
+    };
+    if (key === "project-computational-astronomy") {
+      const chapters = element("select", "assignment");
+      chapters.setAttribute("aria-label", "Computational astronomy assignment");
+      assignments.forEach((label, i) => {
+        const number = String(i + 1).padStart(2, "0");
+        const prefix = "hw" + number + "-";
+        if (slides.some(name => name.startsWith(prefix))) chapters.add(new Option(number + " · " + label, prefix));
+      });
+      if (chapters.length) {
+        chapters.onchange = () => render(slides.filter(name => name.startsWith(chapters.value)),
+          chapters.selectedOptions[0].text);
+        panel.querySelector(".sub-copy").append(chapters);
+        chapters.onchange();
+      } else render(slides, title);
+    } else render(slides, title);
     panel.append(frame);
   }
 
@@ -224,7 +226,7 @@ window.PortraitEducation = function (root, records, archives, save) {
     closePreview();
   });
   showcase.addEventListener("pointerleave", event => {
-    if (event.pointerType === "mouse" && !showcase.matches(":focus-within")) closePreview();
+    if (event.pointerType === "mouse" && !showcase.matches(":focus-within") && !showcase.querySelector("dialog[open]")) closePreview();
   });
   function preview(button, id, name, entry) {
     if (section !== "projects" || active === button || !button.isConnected) return;
@@ -269,7 +271,13 @@ window.PortraitEducation = function (root, records, archives, save) {
       body.append(jump);
     }
     row.append(body);
-    if (published && covers[id] && !keys) {
+    const exampleImage = records.gallery?.[id]?.find(frame => frame.name.endsWith(".webp"));
+    if (exampleImage) {
+      const photo = element("img", "sub-photo");
+      photo.src = window.PortraitMedia.base + "media/" + exampleImage.name;
+      photo.alt = exampleImage.caption;
+      row.append(photo);
+    } else if (published && covers[id] && !keys) {
       const photo = element("img", "sub-photo");
       photo.src = "./" + covers[id];
       photo.alt = name;

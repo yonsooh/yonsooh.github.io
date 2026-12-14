@@ -11,13 +11,7 @@
   const data = JSON.parse(find("#preview-entries")?.textContent || "null");
   const media = window.PortraitMedia;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const topics = [
-    ["Formation flight", "How often should satellites adjust their motion to stay in formation?"],
-    ["Orbit changes", "Can orbital data tell us when a satellite has maneuvered?"],
-    ["Mars entry", "How can a spacecraft steer through the Martian atmosphere as it descends?"],
-    ["TEP-Y", "Could an electrodynamic tether help a satellite avoid debris without using propellant?"]
-  ];
-  const slides = find(".post");
+  const topics = ["Formation flight", "Orbit changes", "Mars entry", "TEP-Y"];
   const range = find("#prism");
   const portrait = find("img[data-portrait]");
   const original = portrait.getAttribute("src");
@@ -25,7 +19,7 @@
   const error = find("[role=alert]");
   const roles = { paper: "배경", ink: "제목", body: "본문", link: "링크", accent: "강조 글자", tint: "강조색" };
   let page = "about", topic = 0, mode = "theme", palette, samples, related;
-  let slide = 0, playing = !motion.matches, timer;
+  let slide = 0, playing = !motion.matches, disposeNotes;
   function save() {
     if (!range) {
       let suffix = "";
@@ -38,11 +32,11 @@
       if (location.hash !== hash) history.pushState(null, "", hash);
       return;
     }
-    const modelContent = { page, topic: topics[topic][0], related, reflection: range.valueAsNumber, slide, playing };
+    const modelContent = { page, topic: topics[topic], related, reflection: range.valueAsNumber, slide, playing };
     window.openai?.setWidgetState?.({ modelContent, privateContent: { mode } })?.catch(() => {});
   }
 
-  const archives = window.PortraitArchives(root, data, media, motion);
+  const archives = window.PortraitArchives(root, data, media);
   const education = window.PortraitEducation(root, data, archives, save);
   const menu = find(".menu-toggle");
   function toggleMenu(open) {
@@ -71,39 +65,19 @@
     menu.querySelector("span").textContent = find("nav [aria-pressed=true]").textContent;
     toggleMenu(false);
     if (page === "education") education.show(program, work);
-    if (page === "research") paintNotes();
-    schedule();
+    renderNotes();
   }
-  function paintNotes() {
+  function renderNotes() {
+    disposeNotes?.();
+    disposeNotes = null;
     if (page !== "research") return;
-    media.scene(find(".note-space"), topic, true);
-    media.graph(find(".note-chart"), topic, true);
-  }
-  function schedule() {
-    clearTimeout(timer);
-    if (page === "research" && playing && !document.hidden) {
-      // A resize of the parent frame shouldn't restart the five-second clock.
-      timer = setTimeout(() => {
-        const rect = viewport.getBoundingClientRect();
-        if (rect.bottom > 0 && rect.top < window.innerHeight) showSlide(slide + 1);
-        else schedule();
-      }, 5000);
-    }
-  }
-  function showSlide(number) {
-    slide = (number + 3) % 3;
-    find(".note-track").style.transform = "translateX(" + -100 * slide + "%)";
-    find(".counter").textContent = (slide + 1) + " / 3";
-    find(".post figcaption").textContent = [
-      topics[topic][1],
-      ["Two satellites follow neighboring orbits.", "Two projected paths show a change in orbit.", "A sample approach to Mars.", "Illustrative relative motion in low Earth orbit."][topic],
-      ["An example of separation error over time.", "Two peaks illustrate possible maneuvers.", "A sample altitude profile during descent.", "An illustrative separation curve for a close approach."][topic]
-    ][slide];
-    every(".note-track > *").forEach((node, i) => node.setAttribute("aria-hidden", String(i !== slide)));
-    const toggle = find(".auto");
-    toggle.textContent = playing ? "Pause" : "Play";
-    toggle.setAttribute("aria-label", toggle.textContent + " slideshow");
-    schedule();
+    const id = find(".topics [aria-pressed=true]").dataset.project;
+    find(".post").hidden = !data?.gallery?.[id]?.length;
+    disposeNotes = media.mount(find(".note-window"), data?.gallery?.[id], {
+      start: slide, autoplay: true,
+      onChange(index, active) { slide = index; playing = active; },
+      playing
+    });
   }
   function showRelated(section) {
     related = archives.showRelated(find(".topics [aria-pressed=true]"), section);
@@ -111,17 +85,10 @@
   function showTopic(i, frame = 0, section = related) {
     topic = (i + topics.length) % topics.length;
     for (const b of every("[data-topic]")) b.setAttribute("aria-pressed", String(Number(b.dataset.topic) === topic));
-    slides.dataset.slide = topic;
-    find(".art-title").textContent = topics[topic][0];
+    slide = frame;
     showRelated(section);
-    paintNotes();
-    showSlide(frame);
+    renderNotes();
   }
-  new ResizeObserver(paintNotes).observe(find(".note-window"));
-  document.addEventListener("visibilitychange", schedule);
-  motion.addEventListener("change", () => {
-    if (motion.matches) { playing = false; showSlide(slide); }
-  });
   // Links within Education are rebuilt when the program or category changes.
   root.addEventListener("click", event => {
     const b = event.target.closest("[data-page]");
@@ -167,35 +134,6 @@
     focusNavigation();
     save();
   });
-  function step(delta) {
-    playing = false;
-    showSlide(slide + delta);
-    save();
-  }
-  for (const b of every("[data-shift]")) b.addEventListener("click", () => step(Number(b.dataset.shift)));
-  find(".auto").addEventListener("click", () => {
-    playing = !playing;
-    showSlide(slide);
-    save();
-  });
-  slides.addEventListener("keydown", e => {
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-      e.preventDefault();
-      step(e.key === "ArrowRight" ? 1 : -1);
-    }
-  });
-  const viewport = find(".note-window");
-  let dragStart;
-  viewport.addEventListener("pointerdown", e => {
-    dragStart = e.clientX;
-    viewport.setPointerCapture(e.pointerId);
-  });
-  viewport.addEventListener("pointercancel", () => { dragStart = null; });
-  viewport.addEventListener("pointerup", e => {
-    if (dragStart != null && Math.abs(e.clientX - dragStart) > 36) step(e.clientX < dragStart ? 1 : -1);
-    dragStart = null;
-  });
-
   if (!range) {
     PortraitTheme.watch(root);
     function openRoute() {
@@ -308,8 +246,8 @@
     light(Number.isFinite(prefs?.reflection) ? prefs.reflection : 30);
     playing = typeof prefs?.playing === "boolean" ? prefs.playing : !motion.matches;
     showPage(prefs?.page || root.dataset.start);
-    showTopic(Math.max(0, topics.findIndex(([name]) => name === prefs?.topic)),
-      [0,1,2].includes(prefs?.slide) ? prefs.slide : 0, prefs?.related || "papers");
+    showTopic(Math.max(0, topics.indexOf(prefs?.topic)),
+      Number.isInteger(prefs?.slide) ? prefs.slide : 0, prefs?.related || "papers");
     mode = state?.privateContent?.mode === "photo" ? "photo" : "theme";
     renderPalette();
   }

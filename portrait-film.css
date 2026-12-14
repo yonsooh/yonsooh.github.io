@@ -195,7 +195,7 @@
   padding-top: .32em; color: var(--ink);
 }
 
-/* Research notes use square illustrations and captions. */
+/* Research notes and source captions. */
 #yk-studio #research { row-gap: clamp(36px, 5cqw, 70px); padding-right: 0; }
 #yk-studio #research .lockup { font-size: 7.4cqw; }
 #yk-studio #research .script { font-size: 1.32em; top: -.05em; }
@@ -219,40 +219,6 @@
 #yk-studio .post::before { left: 32%; top: -3.8%; background-color: var(--sage); transform: rotate(-4deg); }
 #yk-studio .post-head { padding: 1.4em 0 .85em; font-size: clamp(12px, 1.5cqw, 16px); }
 #yk-studio .post-head span { color: var(--blue); }
-#yk-studio .note-window { overflow: hidden; touch-action: pan-y; user-select: none; }
-#yk-studio .note-track { display: flex; transition: transform .48s cubic-bezier(.2,.72,.24,1); }
-#yk-studio .note-track > * { flex: 0 0 100%; width: 100%; min-width: 0; aspect-ratio: 1; display: block; }
-#yk-studio .post-art {
-  position: relative; overflow: hidden; aspect-ratio: 1; container-type: inline-size;
-  background: radial-gradient(#334d4233 .95px, transparent 1px) center / 14px 14px, var(--sage);
-}
-#yk-studio .planet {
-  position: absolute; inset: 24% 24% auto; aspect-ratio: 1; border-radius: 100%;
-  background: var(--grain),radial-gradient(circle at 24% 18%, var(--lime), var(--leaf) 50%, var(--ink) 85%);
-  background-blend-mode: soft-light;
-}
-#yk-studio .orbit {
-  position: absolute; border: 1px solid; border-radius: 100%; inset: 34% 1%;
-  transform: rotate(-29deg); border-top-color: #ffffffa6;
-}
-#yk-studio .two { transform: rotate(-47deg); opacity: .65; }
-#yk-studio .orbit::before {
-  content: ""; position: absolute; top: 46%; right: -1.8%; width: 4.5%; aspect-ratio: 1;
-  border-radius: 100%; background: var(--ink);
-}
-#yk-studio .post[data-slide="1"] .post-art { background-color: var(--sky); }
-#yk-studio .post[data-slide="1"] .planet { background: var(--grain),radial-gradient(circle at 22% 15%, white, var(--blue) 50%, var(--ink)); }
-#yk-studio .post[data-slide="1"] .one { transform: rotate(18deg); border-style: dashed; }
-#yk-studio .post[data-slide="2"] .post-art { background-color: #f3e8dd; }
-#yk-studio .post[data-slide="2"] .planet { inset: 39% -36% auto; background: var(--grain),radial-gradient(circle at 40% 1%, #eac2a5, #b96752 32%, #683b2d); }
-#yk-studio .post[data-slide="2"] .orbit { inset: -7% 37% 61% 12%; transform: rotate(51deg); border-style: dashed; }
-#yk-studio .post[data-slide="2"] .two { display:none; }
-#yk-studio .art-title { position: absolute; bottom: 0; left: 5%; font: 400 16cqw/1.3 var(--hand); transform: rotate(-6deg); }
-#yk-studio .post[data-slide="2"] .art-title { color: white; }
-#yk-studio .post[data-slide="3"] .post-art { background: var(--grain), var(--sky); background-blend-mode: soft-light; }
-#yk-studio .post[data-slide="3"] .planet { inset: 12% 16% auto; background: radial-gradient(circle at 30% 22%,white,var(--blue) 50%,var(--ink)); }
-#yk-studio .post[data-slide="3"] .two { transform: rotate(28deg); border-style: dashed; }
-#yk-studio .post figcaption { font-size: clamp(14px,1.6cqw,18px); padding-top: .85em; min-height: 5.1em; line-height: 1.4; }
 #yk-studio .post-foot { font-size: 13px; color: var(--leaf); font-weight: 700; }
 #yk-studio .post-foot button { min-width: 44px; font-size: 24px; color: var(--ink); }
 #yk-studio .post-foot .auto { font-size: 13px; font-weight: 650; color: var(--leaf); }
@@ -369,15 +335,10 @@
 #yk-studio .fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s ease; }
 #yk-studio .open .fold { grid-template-rows: 1fr; }
 #yk-studio .clip { overflow: hidden; min-height: 0; }
-#yk-studio .preview { margin: 16px 0 4px; background: #101920; }
-#yk-studio .preview canvas { display: block; width: 100%; min-height: 185px; aspect-ratio: 20 / 9; height: auto; }
+#yk-studio .preview { margin: 16px 0 4px; background: white; border: 1px solid var(--line); }
 #yk-studio .papers .preview { margin: 0 0 12px; max-width: 550px; border: 1px solid var(--line); }
-#yk-studio .player { background: #101920; padding: 0 13px; color: white; display: flex; gap: 10px; align-items: center; font-size: 13px; }
-#yk-studio .play { min-width: 44px; font-weight: 650; color: #d6ed98; }
-#yk-studio .player input { width: 100%; min-width: 0; margin: 0; accent-color: #c4e469; min-height: 40px; }
-#yk-studio .clock { font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) {
-  #yk-studio .fold, #yk-studio .note-track { transition: none; }
+  #yk-studio .fold { transition: none; }
 }
 
 /* Each program has a pair of taped prints or a single exchange photograph. */
@@ -495,12 +456,57 @@
 #yk-studio .sub-options [aria-pressed=true] { border-color: var(--lime); color: var(--leaf); }
 #yk-studio .sub-photo { width: min(32%,280px); height: 172px; object-fit: contain; background: #f6f7f4; }
 #yk-studio .deck {
-  flex: 0 0 45%; margin: 0; text-align: center; display: grid; justify-items: center;
-  background: #f6f8f3; border: 1px solid var(--line); align-content: center; aspect-ratio: 16/9;
+  flex: 0 0 52%; margin: 0; min-width: 0; border: 1px solid var(--line); background: white;
 }
-#yk-studio .deck img { width: 100%; }
-#yk-studio .deck figcaption { font-size: .88rem; font-weight: 650; color: var(--leaf); }
-#yk-studio .deck button { width: 48px; }
+#yk-studio .sub-copy, #yk-studio .note-window, #yk-studio .gallery { min-width: 0; }
+#yk-studio :is(.assignment,.frame-jump) {
+  border: 1px solid var(--line); padding: 6px; font: inherit; color: var(--leaf);
+  background-color: white; max-width: 100%; min-height: 36px;
+}
+#yk-studio .assignment { width: 100%; margin-top: 1em; font-size: .9em; }
+#yk-studio .gallery .post-foot { padding: 0 12px; gap: 6px; font-variant-numeric: tabular-nums; }
+#yk-studio .gallery .post-foot button { min-height: 44px; font-size: 21px; }
+#yk-studio .gallery .post-foot .auto { font-size: 14px; }
+#yk-studio .frame-stage { background: white; }
+#yk-studio .frame-zoom {
+  position: relative; display: grid; padding: 0; width: 100%; cursor: zoom-in; touch-action: pan-y;
+}
+#yk-studio .frame-zoom::after {
+  content: "↗"; position: absolute; bottom: 6px; right: 6px; padding: 3px 6px;
+  background: #ffffffe6; color: var(--leaf); font: bold 17px/1.15 sans-serif; box-shadow: 0 1px 6px #25302529;
+}
+#yk-studio .frame-image {
+  display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; user-select: none;
+}
+#yk-studio .post .frame-image { aspect-ratio: 16/10; }
+#yk-studio .papers .frame-image { aspect-ratio: auto; max-height: 58vh; }
+#yk-studio .frame-caption {
+  text-align: left; padding: 12px 14px 8px; line-height: 1.38; font-size: clamp(15px,1.6cqw,18px);
+  color: var(--ink); border-top: 1px solid var(--line); font-weight: 650;
+}
+#yk-studio .post .frame-caption { min-height: 6.1em; padding-inline: 0; }
+#yk-studio .frame-credit { display: block; color: var(--blue); margin-top: 5px; font-size: .79em; font-weight: 550; }
+#yk-studio .frame-dialog {
+  width: min(96vw, 1600px); max-width: none; max-height: 96dvh;
+  border: 0; margin: auto; background: white; color: var(--ink); padding: 0;
+}
+#yk-studio .frame-dialog::backdrop { background: #141c21c9; }
+#yk-studio .frame-dialog .frame-exit {
+  display: block; margin-left: auto; font-size: 28px; line-height: 1; width: 44px; height: 44px;
+}
+#yk-studio .frame-dialog .magnified { overflow: auto; max-height: calc(94dvh - 178px); }
+#yk-studio .frame-dialog .magnified .frame-zoom { width: max(200%, 980px); touch-action: auto; cursor: zoom-out; }
+#yk-studio .frame-dialog .magnified .frame-image { max-height: none; }
+#yk-studio .frame-dialog .frame-zoom::after { display: none; }
+#yk-studio .frame-dialog .frame-image { aspect-ratio: auto; max-height: calc(94dvh - 178px); height: auto; }
+#yk-studio .frame-dialog .frame-caption { padding-inline: 14px; min-height: 0; }
+#yk-studio .frame-dialog .post-foot { max-width: 720px; margin: 0 auto; }
+#yk-studio .frame-dialog .post-foot button { min-width: 50px; }
+@media (max-height: 520px) {
+  #yk-studio .frame-dialog .frame-image { max-height: calc(96dvh - 92px); }
+  #yk-studio .frame-dialog .frame-caption { display: none; }
+}
+
 #yk-studio :is(.sub-preview,.campus-activity) svg { width: 76px; fill: none; stroke: var(--blue); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 #yk-studio .sub-preview > svg { flex: 0 0 16%; max-height: 104px; }
 #yk-studio .campus-activity svg { width: 68%; }

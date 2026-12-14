@@ -1,163 +1,178 @@
-// All curves and scenes here are synthetic illustrations for the design preview.
-(() => {
+// The same reviewed frames are used in Research, the archives and Education.
+window.PortraitMedia = (() => {
   "use strict";
-  const TAU = 2 * Math.PI;
-  const labels = ["Formation flight", "Maneuver detection", "Atmospheric entry", "Relative motion", "Orbital drag"];
-  const curves = [
-    ["Separation error", t => .12 + .74 * Math.exp(-3.7*t) * Math.abs(Math.cos(12*t))],
-    ["Maneuver score", t => .1 + .71 * Math.exp(-380*(t-.35)**2) + .5 * Math.exp(-220*(t-.73)**2) + .024 * Math.sin(t*54)],
-    ["Altitude", t => .89 / (1 + Math.exp((t-.52)*7)) + .05],
-    ["Relative distance", t => .12 + .67 * (.5 + .5*Math.cos(t*10)) * (1-.48*t)],
-    ["Altitude change", t => .9 - .75*t*t],
-    ["Attitude error", t => .07 + .85 * Math.exp(-2.9*t) * Math.abs(Math.cos(22*t))]
-  ];
-  const duration = 16;
-  function surface(canvas, square) {
-    const w = Math.max(240, Math.round(canvas.getBoundingClientRect().width || 420));
-    const h = square ? w : Math.round(Math.max(185, w * .45));
-    const ratio = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(w*ratio);
-    canvas.height = Math.round(h*ratio);
-    const ctx = canvas.getContext("2d");
-    ctx.scale(ratio, ratio);
-    return { ctx, w, h };
-  }
+  const root = document.getElementById("yk-studio");
+  const base = root.classList.contains("published") ? "./" : "https://yonsooh.github.io/";
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const node = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  };
+  const button = (label, text, action) => {
+    const el = node("button", "", text);
+    el.type = "button";
+    el.setAttribute("aria-label", label);
+    el.onclick = action;
+    return el;
+  };
 
-  // One line, normalized units. These values never come from a paper or from the CV database.
-  function graph(canvas, index, square = false) {
-    const {ctx, w, h} = surface(canvas, square);
-    const [label, sample] = curves[index];
-    canvas.setAttribute("aria-label", "Demo only. " + label + " in normalized units over time.");
-    const x = t => 37 + (w - 56) * t;
-    const y = t => h - 37 - t * (h - 90);
-    ctx.fillStyle = "#fbfcf8";
-    ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = "#343936";
-    ctx.font = "700 " + Math.max(13, Math.min(w/22, 17)) + "px YKText, sans-serif";
-    ctx.fillText(label, 14, 26);
-    ctx.fillStyle = "#586d34";
-    ctx.font = "700 11px YKText, sans-serif";
-    ctx.textAlign = "right";
-    ctx.fillText("DEMO", w - 14, 25);
-    ctx.font = "12px YKText, sans-serif";
-    ctx.strokeStyle = "#dce3db";
-    ctx.fillStyle = "#525d55";
-    for (let i = 0; i <= 4; i++) {
-      const t = i / 4;
-      ctx.beginPath();
-      ctx.moveTo(x(t), y(0)); ctx.lineTo(x(t), y(1));
-      ctx.moveTo(x(0), y(t)); ctx.lineTo(x(1), y(t)); ctx.stroke();
-      ctx.textAlign = "center";
-      ctx.fillText(String(i * 25), x(t), y(0) + 15);
-      ctx.textAlign = "right";
-      if (i % 2 === 0) ctx.fillText(String(t), 30, y(t) + 4);
+  function mount(host, frames, options = {}) {
+    const { folder = "media", autoplay = false, start = 0, onChange } = options;
+    host.replaceChildren();
+    if (!frames?.length) return () => {};
+    let pos = start >= 0 && start < frames.length ? start : 0;
+    let running = autoplay && options.playing !== false && !motion.matches && frames.length > 1;
+    let timer, current, swipeX, swiped = false;
+    const display = node("div", "gallery");
+    const stage = node("div", "frame-stage");
+    const photo = node("img", "frame-image");
+    photo.draggable = false;
+    const zoom = button("Enlarge image", "", () => {
+      if (swiped) return;
+      if (dialog.open) {
+        const enlarged = stage.classList.toggle("magnified");
+        zoom.setAttribute("aria-label", enlarged ? "Fit image" : "Zoom in");
+        stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
+        return;
+      }
+      stop();
+      dialog.showModal();
+      dialog.append(display);
+      zoom.setAttribute("aria-label", "Zoom in");
+      exit.focus({ preventScroll: true });
+    });
+    zoom.className = "frame-zoom";
+    zoom.append(photo);
+    const caption = node("div", "frame-caption");
+    const credit = node("small", "frame-credit");
+    const title = node("span", "frame-title");
+    caption.append(title, credit);
+    const controls = node("div", "post-foot");
+    const count = node("span", "counter");
+    const prev = button("Previous slide", "←", () => step(-1));
+    const next = button("Next slide", "→", () => step(1));
+    const auto = button("Play slideshow", "Play", () => {
+      running = !running;
+      if (running) stage.querySelector("video")?.pause();
+      schedule();
+    });
+    auto.className = "auto";
+    auto.hidden = !autoplay;
+    controls.append(count, prev, auto, next);
+    const videoIndex = frames.findIndex(f => f.name.endsWith(".mp4"));
+    if (videoIndex >= 0) {
+      const watch = button("Watch simulation", "▶ Video", () => {
+        stop();
+        if (pos !== videoIndex) draw(videoIndex);
+        current.play().catch(() => current.focus());
+      });
+      watch.className = "auto";
+      controls.insertBefore(watch, prev);
     }
-    ctx.textAlign = "center";
-    ctx.fillText("Time (s)", (x(0) + x(1)) / 2, h - 5);
-    ctx.beginPath();
-    for (let i = 0; i <= 240; i++) {
-      const t = i/240;
-      ctx.lineTo(x(t), y(sample(t)));
+    controls.hidden = frames.length < 2;
+    const dialog = node("dialog", "frame-dialog");
+    dialog.setAttribute("aria-label", "Expanded view");
+    const exit = button("Close expanded view", "×", () => dialog.close());
+    exit.className = "frame-exit";
+    dialog.append(exit);
+    dialog.addEventListener("close", () => {
+      if (!host.isConnected || dialog.open || !host.contains(dialog)) return;
+      stage.classList.remove("magnified");
+      zoom.setAttribute("aria-label", "Enlarge image");
+      host.prepend(display);
+      (current === zoom ? zoom : next).focus({ preventScroll: true });
+    });
+    dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+    dialog.onkeydown = e => {
+      if (e.key === "Escape") e.stopPropagation();
+      if (e.target === exit) display.onkeydown(e);
+    };
+    const jump = node("select", "frame-jump");
+    if (frames.length > 8) {
+      jump.setAttribute("aria-label", "Go to slide");
+      frames.forEach((f, n) => jump.add(new Option("Slide " + (n + 1), n)));
+      jump.onchange = () => { stop(); draw(Number(jump.value)); };
+      controls.prepend(jump);
     }
-    ctx.strokeStyle = ["#527039", "#276379", "#94594d", "#555a85", "#376975", "#547840"][index];
-    ctx.lineWidth = 2.5;
-    ctx.stroke();
-    ctx.lineTo(x(1), y(0)); ctx.lineTo(x(0), y(0)); ctx.closePath();
-    const wash = ctx.createLinearGradient(0,y(1),0,y(0));
-    wash.addColorStop(0,ctx.strokeStyle + "46"); wash.addColorStop(1,ctx.strokeStyle + "05");
-    ctx.fillStyle = wash; ctx.fill();
-  }
+    display.append(stage, caption, controls);
+    host.append(display, dialog);
 
-  function circle(ctx, x, y, r, color) {
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, TAU);
-    ctx.fillStyle = color;
-    ctx.fill();
+    function schedule() {
+      clearTimeout(timer);
+      auto.textContent = running ? "Pause" : "Play";
+      auto.setAttribute("aria-label", auto.textContent + " slideshow");
+      count.setAttribute("aria-live", running ? "off" : "polite");
+      if (running) timer = setTimeout(() => {
+        if (!display.isConnected) return;
+        const rect = display.getBoundingClientRect();
+        if (document.hidden || !rect.width || rect.bottom <= 0 || rect.top >= innerHeight) schedule();
+        else draw(pos + 1);
+      }, 6500);
+      onChange?.(pos, running);
+    }
+    function stop() { running = false; schedule(); }
+    function step(delta) { running = false; draw(pos + delta); }
+    function draw(index) {
+      pos = (index + frames.length) % frames.length;
+      const frame = frames[pos];
+      stage.classList.remove("magnified");
+      if (dialog.open) zoom.setAttribute("aria-label", "Zoom in");
+      stage.querySelector("video")?.pause();
+      const src = base + folder + "/" + frame.name;
+      if (frame.name.endsWith(".mp4")) {
+        const video = node("video", "frame-image");
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+        video.setAttribute("aria-label", frame.caption);
+        video.onplay = stop;
+        video.src = src;
+        current = video;
+      } else {
+        photo.alt = frame.caption;
+        photo.src = src;
+        current = zoom;
+      }
+      if (stage.firstChild !== current) stage.replaceChildren(current);
+      title.textContent = frame.caption;
+      credit.textContent = frame.reference || "";
+      caption.hidden = folder === "coursework";
+      count.textContent = (pos + 1) + " / " + frames.length;
+      jump.value = String(pos);
+      schedule();
+    }
+    display.onkeydown = e => {
+      if (e.target.matches("select,video") || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+      e.preventDefault();
+      step(e.key === "ArrowRight" ? 1 : -1);
+    };
+    zoom.onpointerdown = e => {
+      if (stage.classList.contains("magnified")) return;
+      swipeX = e.clientX;
+      swiped = false;
+      zoom.setPointerCapture(e.pointerId);
+    };
+    zoom.onpointerup = e => {
+      if (!stage.classList.contains("magnified") && Math.abs(e.clientX - swipeX) > 36 && frames.length > 1) {
+        swiped = true;
+        step(e.clientX < swipeX ? 1 : -1);
+        setTimeout(() => { swiped = false; }, 0);
+      }
+    };
+    draw(pos);
+    return () => {
+      clearTimeout(timer);
+      if (dialog.open) dialog.close();
+      stage.querySelector("video")?.pause();
+      // Keep the frame at its natural height while the timeline folds shut.
+      if (host.closest(".fold")) {
+        setTimeout(() => {
+          if (host.contains(display)) host.replaceChildren();
+        }, 350);
+      } else host.replaceChildren();
+    };
   }
-
-  // Project a tilted elliptical orbit about its focus. Solve Kepler's equation
-  // for each frame, so the marker moves faster at the near end of the ellipse.
-  function scene(canvas, index, square = false) {
-    const {ctx, w, h} = surface(canvas, square);
-    const cx = w * .5, cy = h * (square ? .51 : .54);
-    const a = Math.min(w * .372, h * .99);
-    const radius = a * (index === 2 ? .53 : .36);
-    const tilt = [-.31, .2, -.18, -.22, .09][index];
-    const e = [.045, .17, .24, .08, .015][index];
-    const tint = ["#739a88","#5684a4","#bf7156","#7785ae","#51969c"][index];
-    canvas.setAttribute("aria-label", labels[index] + ". Illustrative simulation only.");
-    const cache = document.createElement("canvas");
-    cache.width = canvas.width; cache.height = canvas.height;
-    const bg = cache.getContext("2d");
-    bg.scale(cache.width/w, cache.height/h);
-    const sky = bg.createRadialGradient(cx, cy, 0, cx, cy, w*.64);
-    sky.addColorStop(0, "#274347"); sky.addColorStop(1, "#101920");
-    bg.fillStyle = sky; bg.fillRect(0,0,w,h);
-    for (let i=1; i<165; i++) {
-      circle(bg, w * ((Math.sin(i * 202.23) * 893.2) % 1 + 1) % w, h * ((i*.61803) % 1),
-        i % 13 ? .56 : 1, i % 4 ? "#cae7dc57" : "#fffceeae");
-    }
-    function position(u, lane) {
-      const s = lane === 1 ? .82 : 1;
-      const x = a*s*(Math.cos(u)-e);
-      const z = a*s*Math.sqrt(1-e*e)*Math.sin(u);
-      const y = z * (lane === 1 ? -.32 : .255);
-      const angle = tilt + lane * (index === 1 ? .38 : .085);
-      return [cx + x*Math.cos(angle) - y*Math.sin(angle), cy + y*Math.cos(angle) + x*Math.sin(angle), z];
-    }
-    function path(target, lane, front) {
-      target.beginPath();
-      for (let i=0; i<=128; i++) {
-        const [x,y] = position((i/128 + (front ? 0 : 1))*Math.PI, lane);
-        target.lineTo(x,y);
-      }
-      target.strokeStyle = lane ? "#a6dcf1aa" : "#dee9aecc";
-      target.setLineDash(lane ? [4,4] : []);
-      target.lineWidth = 1.15;
-      target.stroke();
-      target.setLineDash([]);
-    }
-    const lanes = index === 2 || index === 4 ? [0] : [0,1];
-    for (const lane of lanes) path(bg, lane, false);
-    const halo = bg.createRadialGradient(cx, cy, radius*.98,cx,cy,radius*1.21);
-    halo.addColorStop(0, tint+"ad"); halo.addColorStop(1,tint+"00");
-    circle(bg, cx,cy,radius*1.21,halo);
-    const globe = bg.createRadialGradient(cx-radius*.58,cy-radius*.62,0,cx,cy,radius*1.11);
-    globe.addColorStop(0, "#e5edd4"); globe.addColorStop(.32,tint);
-    globe.addColorStop(.76,"#152533"); globe.addColorStop(1,"#070e14");
-    circle(bg,cx,cy,radius,globe);
-    bg.save();
-    bg.translate(cx,cy); bg.rotate(-.28);
-    bg.beginPath(); bg.arc(0,0,radius,0,TAU); bg.clip();
-    bg.strokeStyle = "#ffffff30"; bg.lineWidth = .7;
-    for (const factor of [.22,.46,.68,.86]) {
-      bg.beginPath(); bg.ellipse(0,0,radius*factor,radius,0,0,TAU); bg.stroke();
-      for (const sign of [-1,1]) {
-        bg.beginPath(); bg.ellipse(0,sign*radius*factor,radius*Math.sqrt(1-factor*factor),radius*.08,0,0,TAU); bg.stroke();
-      }
-    }
-    bg.restore();
-    for (const lane of lanes) path(bg, lane, true);
-    bg.fillStyle = "#eef5e8";
-    bg.font = "600 14px YKText, sans-serif";
-    bg.fillText(labels[index], 14, 24);
-    bg.fillStyle = "#cced87";
-    bg.textAlign = "right"; bg.font = "700 11px YKText, sans-serif";
-    bg.fillText("DEMO", w-14, 23);
-    function frame(t) {
-      ctx.drawImage(cache,0,0,w,h);
-      for (const lane of lanes) {
-        const mean = t*TAU / duration * (lane ? 1.35 : 1) + .53 + lane*2;
-        let u = mean;
-        for (let k=0;k<4;k++) u -= (u-e*Math.sin(u)-mean)/(1-e*Math.cos(u));
-        const [x,y,z] = position(u,lane);
-        if (z < 0 && Math.hypot(x-cx,y-cy) < radius) continue;
-        const color = lane ? "#a7dcfc" : "#e0fb8b";
-        circle(ctx,x,y,10,color+"33"); circle(ctx,x,y,5,"#101920"); circle(ctx,x,y,3.8,color);
-      }
-    }
-    frame(0);
-    return frame;
-  }
-  window.PortraitMedia = { graph, scene, duration };
+  return { mount, base };
 })();
