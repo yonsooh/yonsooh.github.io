@@ -20,6 +20,7 @@ window.PortraitArchives = function (root, records, media, motion) {
   };
   const sections = ["papers", "talks", "awards"];
   const pages = {
+    "service-silhouette": "silhouette/",
     "project-mouth-mouse": "mouth-mouse/", "project-magam": "magam/",
     "project-co2gather": "co2gather/", "team-sparklink": "sparklink/",
     "project-dameum": "sparklink/#dameum", "project-ghostbusters": "sparklink/#ghostbusters",
@@ -376,6 +377,11 @@ window.PortraitArchives = function (root, records, media, motion) {
       article.querySelector("h3").textContent = entry.title;
       article.querySelector(".activity-role").textContent = entry.role;
     }
+    const covers = make("a", "patent-link", "Watch dance covers →");
+    covers.href = projectURL("service-silhouette");
+    const danceLinks = make("div", "activity-description");
+    danceLinks.append(covers);
+    activities.querySelector(".dance .activity-role").after(danceLinks);
     const description = root.querySelector(".mouse .activity-description");
     for (const text of mouse.highlights) description.append(make("p", "", text));
     const story = make("a", "patent-link", "Explore Mouth Mouse →");

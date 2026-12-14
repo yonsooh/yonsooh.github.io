@@ -142,7 +142,11 @@
       item.tabIndex = -1;
       item.focus({ preventScroll: true });
       item.scrollIntoView({ block: "start" });
-    } else if (b.classList.contains("study-link")) find(".topics [aria-pressed=true]").focus({ preventScroll: true });
+    } else if (b.classList.contains("study-link")) {
+      const active = b.dataset.page === "education" ? ".study-switch" : ".topics";
+      find(active + " [aria-pressed=true]").focus({ preventScroll: true });
+      find("header").scrollIntoView({ block: "start" });
+    }
     else if (b.closest("nav") && menu.offsetWidth) focusNavigation();
     save();
   });

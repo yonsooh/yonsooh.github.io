@@ -137,7 +137,9 @@
   font-size: clamp(15px, 1.85cqw, 21px); color: var(--body); margin-top: 1em;
   max-width: 39ch; line-height: 1.55; text-wrap: pretty;
 }
-#yk-studio .links { justify-content: flex-start; gap: 2em; margin-top: 2.1cqw; font-size: clamp(14px,1.6cqw,17px); }
+#yk-studio .links { justify-content: flex-start; flex-wrap: wrap; gap: 0 clamp(16px,2.5cqw,30px); margin-top: 1.6cqw; font-size: clamp(14px,1.6cqw,17px); }
+#yk-studio .links.profiles { margin-top: 0; font-size: clamp(14px,1.45cqw,16px); }
+#yk-studio .links.profiles a { text-decoration: underline; text-decoration-color: color-mix(in srgb,currentColor 50%,transparent); text-underline-offset: .25em; }
 #yk-studio .links :is(button,a) { display: inline-flex; gap: .6em; align-items: center; font-weight: 750; }
 #yk-studio .links .study-link { position: relative; }
 #yk-studio .links a { color: var(--blue); gap: .22em; }

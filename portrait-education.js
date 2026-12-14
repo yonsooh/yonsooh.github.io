@@ -257,7 +257,8 @@ window.PortraitEducation = function (root, records, archives, save) {
       body.append(element("p", "lab", lab.title + " · " + lab.detail));
     }
     if (url) {
-      const link = element("a", "preview-link", "Explore " + name + " ↗");
+      const link = element("a", "preview-link", id === "service-silhouette"
+        ? "Watch dance covers ↗" : "Explore " + name + " ↗");
       link.href = url;
       body.append(link);
     } else if (research || activities[id]) {
@@ -301,9 +302,6 @@ window.PortraitEducation = function (root, records, archives, save) {
       if (research) {
         button.dataset.page = "research";
         button.dataset.research = id;
-      } else if (activity === "dance") {
-        button.dataset.page = "extracurricular";
-        button.dataset.activity = activity;
       }
       const open = () => preview(button, id, name, entry);
       if (interactive) {
