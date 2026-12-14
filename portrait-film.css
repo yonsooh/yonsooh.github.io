@@ -96,9 +96,9 @@
   border: 1.5px solid var(--leaf); border-radius: 100%; transform: rotate(-25deg); z-index: -1;
 }
 #yk-studio .menu-toggle { display: none; }
-#yk-studio nav { gap: 1.75cqw; flex-wrap: wrap; }
+#yk-studio nav { gap: 2.55cqw; flex-wrap: wrap; }
 #yk-studio nav button {
-  position: relative; font-weight: 560; font-size: clamp(.875rem, 1.3cqw, 1rem);
+  position: relative; font-weight: 560; font-size: clamp(.875rem, 1.44cqw, 1.06rem);
   white-space: nowrap;
 }
 #yk-studio nav button[aria-pressed=true] { font-weight: 800; }
@@ -359,6 +359,103 @@
   #yk-studio .fold, #yk-studio .note-track { transition: none; }
 }
 
+/* Each program has a pair of taped prints or a single exchange photograph. */
+#yk-studio #education { padding: clamp(30px,4.6cqw,58px) 0 4cqw; min-height: 54cqw; }
+#yk-studio .campus {
+  display: grid; grid-template-columns: 46% 51%; column-gap: 3%;
+  grid-template-rows: auto auto auto; align-content: center; margin-bottom: 4.2cqw;
+}
+#yk-studio .campus .lockup { font-size: 6.9cqw; align-self: end; }
+#yk-studio .campus .script { font-size: 1.4em; top: -.05em; }
+#yk-studio .study-switch {
+  display: flex; align-items: center; column-gap: 2.4cqw; border-bottom: 1px solid var(--line);
+  margin: 1.8cqw 0; align-self: center; padding-bottom: .35em; flex-wrap: wrap;
+}
+#yk-studio .study-switch button {
+  font-size: clamp(.875rem, 1.56cqw, 1.15rem); font-weight: 570; position: relative;
+}
+#yk-studio .study-switch button[aria-pressed=true] { font-weight: 800; }
+#yk-studio .study-switch button[aria-pressed=true]::after {
+  content: ""; position: absolute; z-index: -1; top: 51%; left: -3%; width: 106%; height: .65em;
+  background: var(--lime); transform: rotate(-1.5deg); clip-path: polygon(2% 9%,100% 0,98% 100%,0 94%);
+}
+#yk-studio .study-switch button:hover { color: var(--leaf); }
+#yk-studio .program-info { align-self: start; }
+#yk-studio .program-info .period { color: var(--leaf); font-weight: 750; font-size: clamp(.9rem,1.5cqw,1.1rem); }
+#yk-studio .program-info h3 {
+  margin: .2em 0; font-size: clamp(1.45rem,2.95cqw,2.35rem); font-weight: 780;
+  line-height: 1.12; letter-spacing: -.045em; text-wrap: balance;
+}
+#yk-studio .degree { font-size: clamp(1rem,1.8cqw,1.35rem); color: var(--body); text-wrap: pretty; }
+#yk-studio .grade { margin-top: 1em; color: var(--blue); font-weight: 640; }
+#yk-studio .grade mark { display: inline-block; color: var(--ink); margin-left: .3em; font-size: 1.17em; font-weight: 760; }
+#yk-studio .grade-basis { font-size: .9rem; margin-top: .28em; color: var(--body); }
+#yk-studio .return-study { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+#yk-studio .study-controls { margin-bottom: .7em; }
+#yk-studio .scrapbook {
+  position: relative; isolation: isolate; grid-column: 2; grid-row: 1 / 4;
+  align-self: center; width: 97%; aspect-ratio: 1.24; container-type: inline-size;
+}
+#yk-studio .scrapbook::before {
+  content: ""; position: absolute; left: 67%; top: 1%; width: 29%; height: 24%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 80'%3E%3Cg fill='none' stroke='%23546724' stroke-linejoin='round' stroke-linecap='round' stroke-width='1.7'%3E%3Cpath d='M69 16Q68 44 51 47Q69 45 72 65Q72 44 90 41Q70 43 69 16Z'/%3E%3Cpath d='M100 5q-1 12-10 14q10-1 11 9q1-11 10-12q-9 0-11-11Z'/%3E%3Cpath d='M38 32l8 5m6-13l-4-5M19 72Q39 65 55 55m24-17q18-11 33-13q26-4-17 21'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+#yk-studio .snapshot {
+  --angle: -5deg;
+  display: block; position: absolute; width: 54%; left: 3%; top: 2%; background: white;
+  padding: 1.8cqw 1.8cqw .5cqw; cursor: zoom-in;
+  transform: rotate(var(--angle));
+  box-shadow: 0 0 0 1px #232b2410, 2px 2px 4px #25271917, 4px 10px 22px -5px #292b2030;
+}
+#yk-studio .snapshot::before {
+  content: ""; position: absolute; top: -2.5%; left: 27%; width: 45%; height: 9%;
+  transform: rotate(3deg); background: var(--grain), var(--sky); background-blend-mode: soft-light;
+  opacity: .84; clip-path: polygon(0 0,100% 2%,98% 16%,100% 27%,98% 41%,100% 54%,98% 68%,100% 82%,98% 100%,0 98%,2% 83%,0 70%,2% 56%,0 42%,2% 28%,0 16%,2% 8%);
+}
+#yk-studio .snapshot img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; object-position: 50% 25%; }
+#yk-studio .snapshot span { display: block; font: 400 7.7cqw/1.12 var(--hand); padding-top: .26em; }
+#yk-studio .snapshot + .snapshot {
+  --angle: 6deg;
+  width: 44%; top: auto; left: auto; right: 2%; bottom: 1%;
+}
+#yk-studio .snapshot + .snapshot img { object-position: 50% 52%; }
+#yk-studio .snapshot + .snapshot::before { background-color: var(--sage); transform: rotate(-10deg); }
+#yk-studio [data-album=bachelors] .snapshot:first-child span { padding-right: 31%; }
+#yk-studio [data-album=bachelors] .snapshot + .snapshot { width: 55%; bottom: 4%; }
+#yk-studio [data-album=bachelors] .snapshot + .snapshot img { aspect-ratio: 1.45; }
+#yk-studio [data-album=bachelors] .snapshot + .snapshot::before { height: 13%; }
+#yk-studio .snapshot:only-child { --angle: 3deg; left: 20%; }
+#yk-studio [data-album=ucla]::before { left: 69%; top: 2%; transform: rotate(12deg); z-index: 1; pointer-events: none; }
+#yk-studio .snapshot:hover, #yk-studio .snapshot:focus-visible { z-index: 2; transform: translateY(-4px) rotate(var(--angle)); }
+@media (prefers-reduced-motion: no-preference) {
+  #yk-studio .snapshot { transition: transform .25s ease; }
+}
+#yk-studio .photo-view {
+  margin: auto; padding: 0 .8rem; border: 0; background: white; color: var(--ink);
+  max-width: 94vw; max-height: 96dvh; overscroll-behavior: contain;
+}
+#yk-studio .photo-view::backdrop { background: #101b1bd4; }
+#yk-studio .photo-view img { display: block; max-height: calc(94dvh - 100px); max-width: 86vw; margin: auto; }
+#yk-studio .photo-view form { text-align: right; }
+#yk-studio .photo-view button { font-size: .92rem; font-weight: 700; color: var(--blue); }
+#yk-studio .photo-view div { display: flex; align-items: center; justify-content: space-between; gap: .5em; min-height: 46px; }
+#yk-studio .photo-view span { font: 400 1.7rem/1 var(--hand); margin: auto; }
+body:has(#yk-studio .photo-view[open]) { overflow: hidden; }
+@container (max-width: 370px) {
+  #yk-studio .related-controls.study-controls > div { display: grid; grid-template-columns: auto auto; gap: 0 24px; justify-items: start; }
+}
+#yk-studio #credentials > section > h3 { font-size: clamp(1.2rem,2.2cqw,1.6rem); margin-bottom: .45em; letter-spacing: -.03em; }
+#yk-studio #credentials > section + section { margin-top: 1.5em; }
+@container (max-width: 720px) {
+  #yk-studio .campus { grid-template-columns: 100%; grid-template-rows: auto; margin-bottom: 24px; }
+  #yk-studio .campus .lockup { font-size: clamp(2.65rem,11.8cqw,4rem); }
+  #yk-studio .study-switch { gap: 0 4.5cqw; margin: 15px 0 18px; }
+  #yk-studio .study-switch button { font-size: clamp(.875rem,3.8cqw,1.1rem); }
+  #yk-studio .scrapbook { grid-row: auto; grid-column: auto; width: 96%; max-width: 420px; justify-self: center; margin: 28px 0 14px; }
+  #yk-studio .study-controls > div { gap: 0 15px; }
+  #yk-studio .grade { margin-top: .5em; }
+}
+
 /* Preview controls sit outside the portfolio. */
 #yk-studio #sheet { padding: 10px 6% 18px; font: 14px/1.5 YKText,"Malgun Gothic",sans-serif; border-top: 1px solid var(--line); }
 #yk-studio :is(.controls,.controls label,#modes,.actions) { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
@@ -376,10 +473,10 @@
 #yk-studio pre { white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
 #yk-studio [role=alert] { padding: 9px 0; font-weight: 600; }
 
-@container (max-width: 1060px) {
+@container (max-width: 900px) {
   #yk-studio header { padding: 7px 0; }
   #yk-studio nav {
-    display: grid; grid-template-columns: repeat(5,max-content); justify-items: start;
+    display: grid; grid-template-columns: repeat(4,max-content); justify-items: start;
     gap: 0 clamp(16px, 3cqw, 32px);
   }
 }
@@ -401,7 +498,7 @@
   #yk-studio .menu-toggle[aria-expanded=true] i::after { transform: translateY(-3.5px) rotate(-45deg); }
   #yk-studio .menu-toggle[aria-expanded=false] + nav { display: none; }
   #yk-studio nav {
-    width: 100%; grid-template-columns: 43% 1fr; grid-template-rows: repeat(5,auto);
+    width: 100%; grid-template-columns: 47% 1fr; grid-template-rows: repeat(4,auto);
     grid-auto-flow: column; gap: 0; padding-top: 8px; margin-top: 6px; border-top: 1px solid var(--line);
   }
   #yk-studio nav button { font-size: clamp(.875rem, 3.8cqw, 1rem); white-space: normal; text-align: left; }
@@ -413,7 +510,7 @@
   #yk-studio .activity-print { width: 33%; }
   #yk-studio .activity-print span { font-size: 11cqw; }
   #yk-studio .dance .activity-print span { font-size: 8cqw; }
-  #yk-studio :is(#extracurricular, #scholarships, #certifications) .lockup { font-size: 10cqw; }
+  #yk-studio :is(#extracurricular, #credentials) .lockup { font-size: 10cqw; }
   #yk-studio .spread { grid-template-columns: minmax(0,1fr); padding: 28px 0 32px; gap: 38px; }
   #yk-studio .lockup { font-size: 14.65cqw; }
   #yk-studio .kicker { letter-spacing: .15em; margin: 12px 0 24px; }

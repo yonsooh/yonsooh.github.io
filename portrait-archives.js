@@ -18,8 +18,8 @@ window.PortraitArchives = function (root, records, media, motion) {
     papers: demos, talks: demos,
     awards: [{ id: "demo-award", year: "2026", title: "Student presentation award", organization: "Demo", links: [] }]
   };
-  const relatedSections = ["papers", "talks", "awards"];
-  const sections = [...relatedSections, "scholarships", "grants", "certifications", "patents"];
+  const sections = ["papers", "talks", "awards"];
+  const relatedSections = [...sections, "grants"];
   const models = {
     "pub-ime-2027": 1, "talk-ime-2027": 1, "pub-iac-2026": 3,
     "talk-iac-2026": 3, "talk-aas-2026": 4, "talk-apisat-2025": 0,
@@ -297,6 +297,13 @@ window.PortraitArchives = function (root, records, media, motion) {
     root.querySelector('nav [data-page="' + section + '"]').hidden = false;
     render(root.querySelector("#" + section + " ol"), section, archive[section]);
   }
+  for (const section of ["patents", "certifications"]) {
+    const block = root.querySelector("#" + section);
+    block.hidden = !archive[section]?.length;
+    if (block.hidden) continue;
+    root.querySelector("nav [data-page=credentials]").hidden = false;
+    render(block.querySelector("ol"), section, archive[section]);
+  }
 
   if (archive.extracurricular) {
     root.querySelector("nav [data-page=extracurricular]").hidden = false;
@@ -338,8 +345,8 @@ window.PortraitArchives = function (root, records, media, motion) {
     }
     const matches = {};
     for (const key of relatedSections) {
-      matches[key] = archive[key].filter(entry => project
-        ? project[key].includes(entry.id)
+      matches[key] = (archive[key] || []).filter(entry => project
+        ? project[key]?.includes(entry.id)
         : !records && (entry.model ?? 0) === Number(topicButton.dataset.topic));
     }
     const available = relatedSections.filter(key => matches[key].length);
@@ -351,6 +358,7 @@ window.PortraitArchives = function (root, records, media, motion) {
       button.querySelector("b").textContent = matches[key].length;
     }
     related.querySelector(".related-controls").hidden = !selected;
+    related.querySelector(".all-records").hidden = !sections.includes(selected);
     related.querySelector(".no-records").hidden = Boolean(selected);
     results.hidden = !selected;
     jump.hidden = !selected;
@@ -371,5 +379,5 @@ window.PortraitArchives = function (root, records, media, motion) {
     }
     return selected;
   }
-  return { close, showRelated };
+  return { close, showRelated, render };
 };

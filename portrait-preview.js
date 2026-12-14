@@ -28,7 +28,12 @@
   let slide = 0, playing = !motion.matches, timer;
   function save() {
     if (!range) {
-      const suffix = page === "research" ? "/" + find(".topics [aria-pressed=true]").dataset.project.slice(8) : "";
+      let suffix = "";
+      if (page === "education") suffix = education.route();
+      if (page === "research") {
+        suffix = "/" + find(".topics [aria-pressed=true]").dataset.project.slice(8);
+        if (related && related !== find("[data-related]:not([hidden])")?.dataset.related) suffix += "/" + related;
+      }
       const hash = "#/" + page + suffix;
       if (location.hash !== hash) history.pushState(null, "", hash);
       return;
@@ -38,6 +43,7 @@
   }
 
   const archives = window.PortraitArchives(root, data, media, motion);
+  const education = window.PortraitEducation(root, data, archives, save);
   const menu = find(".menu-toggle");
   function toggleMenu(open) {
     menu.setAttribute("aria-expanded", String(open));
@@ -55,14 +61,16 @@
     active.focus({ preventScroll: true });
     find("header").scrollIntoView({ block: "start" });
   }
-  function showPage(name) {
+  function showPage(name, program, work) {
     if (page !== name) archives.close();
+    if (education?.viewer.open) education.viewer.close();
     const buttons = every("nav [data-page]");
     page = buttons.some(b => b.dataset.page === name && !b.hidden) ? name : "about";
     for (const panel of every(".yk-film > section")) panel.hidden = panel.id !== page;
     for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.page === page));
     menu.querySelector("span").textContent = find("nav [aria-pressed=true]").textContent;
     toggleMenu(false);
+    if (page === "education") education.show(program, work);
     if (page === "research") paintNotes();
     schedule();
   }
@@ -169,11 +177,23 @@
   if (!range) {
     PortraitTheme.watch(root);
     function openRoute() {
-      const [, name, slug] = location.hash.split("/");
+      const legacy = {
+        grants: "research/ime/grants", scholarships: "education/masters",
+        patents: "credentials/patents", certifications: "credentials/certifications"
+      };
+      const old = location.hash.slice(2);
+      if (Object.hasOwn(legacy, old)) history.replaceState(null, "", "#/" + legacy[old]);
+      const [, name, slug, work] = location.hash.split("/");
       const selected = every("[data-project]").find(b => b.dataset.project === "project-" + slug);
-      showPage(name || "about");
-      showTopic(Number(selected?.dataset.topic || 0), 0, "papers");
+      showPage(name || "about", slug || "masters", work || "scholarships");
+      showTopic(Number(selected?.dataset.topic || 0), 0, work || "papers");
       window.scrollTo(0, 0);
+      if (name === "credentials" && ["patents", "certifications"].includes(slug)) {
+        find("#" + slug).scrollIntoView({ block: "nearest" });
+      }
+      if (name === "research" && work === "grants" && related === "grants") {
+        find("#related").scrollIntoView({ block: "nearest" });
+      }
     }
     window.addEventListener("popstate", openRoute);
     openRoute();
