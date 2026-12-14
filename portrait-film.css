@@ -400,22 +400,80 @@
   border: none; border-radius: 0; border-bottom: 2px solid var(--lime);
 }
 #yk-studio #school-results > section + section { margin-top: clamp(1.35rem,3.6cqw,3rem); }
-#yk-studio #school-results > section > h3 {
+#yk-studio #school-results > section > h3, #yk-studio .project-heading h3 {
   color: var(--ink); font-size: clamp(1.15rem,2.3cqw,1.65rem); letter-spacing: -.035em;
   width: fit-content; margin-bottom: .45em;
   background: linear-gradient(transparent 62%,var(--sage) 62% 88%,transparent 88%);
 }
-#yk-studio .study-projects { padding: 0; margin: 0; list-style: none; }
+/* A row of taped prints stays above the filters, including on narrow screens. */
+#yk-studio .study-showcase { border-bottom: 1px solid var(--line); margin-bottom: 1em; }
+#yk-studio .project-heading { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+#yk-studio .project-heading h3 { margin: 0; }
+#yk-studio .project-arrows { display: flex; color: var(--leaf); }
+#yk-studio .project-arrows button { display: grid; place-items: center; width: 44px; }
+#yk-studio .project-arrows button:disabled { opacity: .28; cursor: default; }
+#yk-studio .project-arrows svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+#yk-studio .study-projects {
+  --gap: clamp(8px,1.6cqw,22px); --columns: 4;
+  display: flex; justify-content: safe center; gap: var(--gap);
+  padding: 0; margin: 0; list-style: none; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+#yk-studio .study-projects::-webkit-scrollbar { display: none; }
 #yk-studio .study-projects li {
-  display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 1em;
-  border-top: 1px solid var(--line); padding: .45em 0;
+  flex: 0 0 calc((100% + var(--gap)) / var(--columns) - var(--gap)); min-width: 0;
+  scroll-snap-align: start; container-type: inline-size;
+}
+@container (max-width: 715px) {
+  #yk-studio .study-projects { --columns: 3; }
+}
+@container (max-width: 510px) {
+  #yk-studio .study-projects { --columns: 2; }
 }
 #yk-studio .study-projects button {
-  text-align: left; line-height: 1.35; font-weight: 700; color: var(--blue); text-wrap: pretty;
+  display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%;
+  padding: 26px 3px 24px; gap: 18px; outline-offset: -3px; user-select: none;
 }
-#yk-studio .study-projects button::after { content: " ↗"; color: var(--leaf); }
-#yk-studio .study-projects button:hover { text-decoration: underline; text-underline-offset: .2em; }
-#yk-studio .study-projects span { font-size: .9rem; color: var(--body); }
+#yk-studio .study-projects .activity-print {
+  --tilt: -3deg; --paper: var(--sky); width: clamp(102px,61cqw,144px);
+  border-width: clamp(4px,2.6cqw,7px); transform: rotate(var(--tilt));
+  background-blend-mode: soft-light, normal;
+}
+#yk-studio .study-projects .activity-print::before { background-blend-mode: soft-light; }
+#yk-studio .study-projects :is(li:nth-child(even),.dance) .activity-print { --tilt: 3deg; }
+#yk-studio .study-projects li:nth-child(even) .activity-print::before { transform: rotate(-8deg); }
+#yk-studio .study-projects .activity-print svg {
+  width: 78%; stroke: currentColor; stroke-width: 3.6; fill: none;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+#yk-studio .study-projects [data-research] .activity-print {
+  background: var(--grain), radial-gradient(color-mix(in srgb, currentColor 42%,transparent) .65px,transparent 1px) center / 8px 8px, var(--paper);
+  background-blend-mode: soft-light, normal;
+}
+#yk-studio .study-projects [data-research=project-vtdc] .activity-print {
+  --paper: color-mix(in srgb,var(--lime) 40%,white); color: var(--leaf);
+}
+#yk-studio .study-projects [data-research=project-mars-edl] .activity-print {
+  --paper: #f5ded7; color: #884e46; --tilt: -2deg;
+}
+#yk-studio .study-projects [data-research=project-tepy] .activity-print {
+  --paper: #e5e0ee; color: #584d72; --tilt: 4deg;
+}
+#yk-studio .study-projects [data-research=project-vtdc] .activity-print::before { background-color: var(--sky); }
+#yk-studio .study-projects .mouse .activity-print span { font-size: clamp(38px,22cqw,52px); }
+#yk-studio .study-projects .dance .activity-print span { font-size: clamp(28px,16cqw,39px); }
+#yk-studio .project-name {
+  max-width: 100%; font-size: clamp(.85rem,7.2cqw,1.1rem); font-weight: 700;
+  letter-spacing: -.02em; line-height: 1.27; text-wrap: balance;
+}
+#yk-studio .study-projects button:is(:hover,:focus-visible) .activity-print { transform: translateY(-4px); }
+#yk-studio .study-projects button:is(:hover,:focus-visible) .project-name { color: var(--leaf); }
+@media (prefers-reduced-motion: no-preference) {
+  #yk-studio .study-projects { scroll-behavior: smooth; }
+  #yk-studio .study-projects .activity-print { transition: transform .2s ease; }
+}
+#yk-studio .study-projects.dragging { scroll-behavior: auto; scroll-snap-type: none; cursor: grabbing; }
+#yk-studio .study-projects.dragging button { cursor: grabbing; }
 #yk-studio .scrapbook {
   position: relative; isolation: isolate; grid-column: 2; grid-row: 1 / 4;
   align-self: center; width: 97%; aspect-ratio: 1.24; container-type: inline-size;

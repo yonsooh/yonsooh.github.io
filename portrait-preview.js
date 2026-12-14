@@ -212,7 +212,9 @@
       if (name === "research" && work === "grants" && related === "grants") {
         find("#related").scrollIntoView({ block: "nearest" });
       }
-      if (name === "education" && work && !find(".study-controls").hidden) {
+      if (name === "education" && work === "projects" && !find(".study-showcase").hidden) {
+        find(".study-showcase").scrollIntoView({ block: "nearest" });
+      } else if (name === "education" && work && !find(".study-controls").hidden) {
         const filters = find(".study-controls");
         if (filters.getBoundingClientRect().bottom + 250 > window.innerHeight) {
           filters.scrollIntoView({ block: "start" });

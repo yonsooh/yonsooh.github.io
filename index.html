@@ -7,7 +7,7 @@
   <meta name="description" content="Yonsoo Kim studies spacecraft control and satellite maneuver detection at Yonsei University. Explore research, papers and conference talks.">
   <link rel="icon" href="./yk.svg">
   <title>Yonsoo Kim · Astrodynamics &amp; Spacecraft GNC</title>
-  <link rel="stylesheet" href="./portrait-film.css?v=f1be9c334f5acf95">
+  <link rel="stylesheet" href="./portrait-film.css?v=0606096362432529">
   <style>body { background: white; margin: 0; }</style>
 </head>
 <body>
@@ -70,6 +70,55 @@
         </div>
         <div class="scrapbook" role="group" aria-label="Campus photographs"></div>
       </div>
+      <section class="study-showcase" aria-labelledby="projects-heading" hidden>
+        <div class="project-heading">
+          <h3 id="projects-heading">Projects &amp; Activities</h3>
+          <div class="project-arrows" hidden>
+            <button aria-label="Previous projects" aria-controls="study-projects" data-step="-1">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+            </button>
+            <button aria-label="Next projects" aria-controls="study-projects" data-step="1">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+            </button>
+          </div>
+        </div>
+        <ul id="study-projects" class="study-projects" aria-labelledby="projects-heading"></ul>
+        <template id="project-icons">
+          <svg data-icon="project-ime" viewBox="0 0 96 96">
+            <circle cx="42" cy="52" r="14" fill="currentColor" stroke="none"/>
+            <path d="M18 78C3 67 42 14 66 12C82 11 71 42 54 60C42 73 25 84 18 78Z" stroke-dasharray="3 7"/>
+            <path d="M18 78C6 62 50 24 78 41M18 78Q30 88 63 70"/>
+            <circle cx="74" cy="61" r="8" fill="var(--paper)"/>
+            <path d="M74 46v6m0 18v6M59 61h6m18 0h6M20 21v10m-5-5h10"/>
+          </svg>
+          <svg data-icon="project-vtdc" viewBox="0 0 96 96">
+            <g transform="rotate(-34 48 48)">
+              <path d="M31 49h34M48 37V26m0 35v9"/>
+              <rect x="36" y="37" width="24" height="24" rx="4" fill="currentColor"/>
+              <path d="M8 37h22v24H8zM66 37h22v24H66z" fill="var(--paper)"/>
+              <path d="M19 37v24m-11-12h22m47-12v24m-11-12h22" stroke-width="2.5"/>
+              <path d="M38 25q10 13 20 0ZM37 75q11 10 22 0M42 69q6 5 12 0"/>
+            </g>
+            <path d="M17 13v12m-6-6h12m59 41v8m-4-4h8"/>
+          </svg>
+          <svg data-icon="project-mars-edl" viewBox="0 0 96 96">
+            <path d="M19 39Q20 13 48 12Q76 13 77 39Q67 32 57 39Q48 32 39 39Q29 32 19 39Z" fill="var(--paper)"/>
+            <path d="M39 39Q39 21 48 12Q57 21 57 39M19 39l24 23m-4-23 7 23m31-23L53 62m4-23-7 23"/>
+            <path d="M41 62h14l5 8q-12 5-24 0Z" fill="currentColor"/>
+            <path d="M11 87Q48 73 85 87M20 70l7-6 5 3M80 9v9m-4.5-4.5h9"/>
+          </svg>
+          <svg data-icon="project-tepy" viewBox="0 0 96 96">
+            <g transform="rotate(36 48 48)">
+              <path d="M48 21v54" stroke-width="5"/>
+              <rect x="39" y="10" width="18" height="14" rx="2" fill="currentColor"/>
+              <path d="M22 12h11v10H22zM63 12h11v10H63zM33 17h30"/>
+              <rect x="41" y="73" width="14" height="12" rx="2" fill="currentColor"/>
+            </g>
+            <path d="M40 19 25 36h8l-4 14 17-20h-9Z" fill="currentColor" stroke-width="2"/>
+            <path d="M47 81q20 0 34-20M54 89q20-2 33-19"/>
+          </svg>
+        </template>
+      </section>
       <div class="related-controls study-controls">
         <div role="group" aria-label="Work during this program">
           <button data-work="all" aria-controls="school-results">All</button>
@@ -78,7 +127,6 @@
           <button data-work="scholarships" aria-controls="school-results">Scholarships <b></b></button>
           <button data-work="awards" aria-controls="school-results">Awards <b></b></button>
           <button data-work="certifications" aria-controls="school-results">Credentials <b></b></button>
-          <button data-work="projects" aria-controls="school-results">Projects &amp; activities <b></b></button>
           <button data-work="papers" aria-controls="school-results">Papers <b></b></button>
           <button data-work="talks" aria-controls="school-results">Talks <b></b></button>
         </div>
@@ -191,7 +239,7 @@
 <script src="./portrait-theme.js?v=b5b7e6a5beb81f10"></script>
 <script src="./portrait-media.js?v=884d593d320a8b8c"></script>
 <script src="./portrait-archives.js?v=8ecd81b7519bec6a"></script>
-<script src="./portrait-education.js?v=eeeeefcae4d9af96"></script>
-<script src="./portrait-preview.js?v=57978534406ceff8"></script>
+<script src="./portrait-education.js?v=a5cf6ea7f90511d4"></script>
+<script src="./portrait-preview.js?v=159e96a770412bd9"></script>
 </body>
 </html>

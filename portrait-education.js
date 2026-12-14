@@ -11,7 +11,7 @@ window.PortraitEducation = function (root, records, archives, save) {
   const categories = controls.map(button => button.dataset.work).filter(key => key !== "all");
   const labels = {
     grants: "Research grants", patents: "Patents", awards: "Awards", scholarships: "Scholarships",
-    certifications: "Certifications & honors", projects: "Projects & activities",
+    certifications: "Certifications & honors",
     papers: "Papers & manuscripts", talks: "Conference talks"
   };
   const album = find(".scrapbook");
@@ -66,33 +66,95 @@ window.PortraitEducation = function (root, records, archives, save) {
       album.append(print);
     });
   }
-  function projectList(ids) {
-    const list = document.createElement("ul");
-    list.className = "study-projects";
+  const showcase = find(".study-showcase");
+  const projects = find(".study-projects");
+  const arrows = find(".project-arrows");
+  const icons = find("#project-icons").content;
+
+  function updateArrows() {
+    const end = projects.scrollWidth - projects.clientWidth;
+    arrows.hidden = end <= 1;
+    arrows.firstElementChild.disabled = projects.scrollLeft <= 1;
+    arrows.lastElementChild.disabled = projects.scrollLeft >= end - 1;
+  }
+  new ResizeObserver(updateArrows).observe(projects);
+  projects.addEventListener("scroll", updateArrows);
+  for (const button of arrows.children) button.addEventListener("click", () => {
+    const [first, second] = projects.children;
+    if (second) projects.scrollBy({ left: Number(button.dataset.step) * (second.offsetLeft - first.offsetLeft) });
+  });
+  // Touch and trackpads scroll natively. Capture a mouse drag only after it leaves click range.
+  let drag;
+  projects.addEventListener("pointerdown", event => {
+    if (event.pointerType === "mouse" && event.button === 0 && !arrows.hidden) {
+      drag = { x: event.clientX, left: projects.scrollLeft };
+    }
+  });
+  projects.addEventListener("pointermove", event => {
+    if (!drag || event.pointerType !== "mouse" || !(event.buttons & 1)) return;
+    const distance = drag.x - event.clientX;
+    if (!projects.hasPointerCapture(event.pointerId)) {
+      if (Math.abs(distance) < 6) return;
+      projects.setPointerCapture(event.pointerId);
+      projects.classList.add("dragging");
+    }
+    projects.scrollLeft = drag.left + distance;
+  });
+  function finishDrag() {
+    drag = null;
+    projects.classList.remove("dragging");
+  }
+  projects.addEventListener("pointerup", finishDrag);
+  projects.addEventListener("lostpointercapture", finishDrag);
+  projects.addEventListener("pointercancel", finishDrag);
+  projects.addEventListener("keydown", event => {
+    const row = event.target.closest("li");
+    if (!row) return;
+    const next = { ArrowRight: row.nextElementSibling, ArrowLeft: row.previousElementSibling,
+      Home: projects.firstElementChild, End: projects.lastElementChild }[event.key];
+    if (next) {
+      event.preventDefault();
+      next.querySelector("button").focus();
+    }
+  });
+
+  function printProjects(ids) {
+    showcase.hidden = !ids.length;
+    projects.replaceChildren();
     const activities = { "project-mouth-mouse": "mouse", "service-silhouette": "dance" };
     for (const id of ids) {
       const row = document.createElement("li");
       const link = document.createElement("button");
+      const print = document.createElement("span");
+      print.className = "activity-print";
+      print.setAttribute("aria-hidden", "true");
+      const caption = document.createElement("span");
+      caption.className = "project-name";
       const activity = activities[id];
       const entry = activity ? records.extracurricular[activity] : records.projects[id];
       if (activity) {
+        row.className = activity;
         link.dataset.page = "extracurricular";
         link.dataset.activity = activity;
-        link.textContent = entry.title;
+        print.append(root.querySelector(".activity." + activity + " .activity-print span").cloneNode(true));
+        caption.textContent = entry.title;
       } else {
         link.dataset.page = "research";
         link.dataset.research = id;
-        link.textContent = root.querySelector('.topics [data-project="' + id + '"] span').textContent;
+        const name = root.querySelector('.topics [data-project="' + id + '"] span').textContent;
+        const icon = icons.querySelector('[data-icon="' + id + '"]');
+        if (icon) print.append(icon.cloneNode(true));
+        else print.textContent = name.charAt(0);
+        caption.textContent = id === "project-tepy" ? entry.title.split(" · ")[0] : name;
+        if (caption.textContent !== name) link.setAttribute("aria-label", caption.textContent + " · " + name);
       }
+      link.title = [link.getAttribute("aria-label") || caption.textContent, entry.date, entry.role].filter(Boolean).join(" · ");
+      link.append(print, caption);
       row.append(link);
-      if (entry.role) {
-        const note = document.createElement("span");
-        note.textContent = [entry.date, entry.role].filter(Boolean).join(" · ");
-        row.append(note);
-      }
-      list.append(row);
+      projects.append(row);
     }
-    return list;
+    projects.scrollTo({ left: 0, behavior: "instant" });
+    updateArrows();
   }
 
   function show(slug = current, requested = section) {
@@ -111,6 +173,7 @@ window.PortraitEducation = function (root, records, archives, save) {
       find(".grade-basis").hidden = cumulative;
       find(".grade-basis").textContent = cumulative ? "" : "Self-calculated from MAE coursework.";
       printPhotos(program.photos);
+      printProjects(program.projects);
       mobile.replaceChildren(new Option("All achievements", "all"));
       for (const button of controls) {
         const kind = button.dataset.work;
@@ -139,14 +202,10 @@ window.PortraitEducation = function (root, records, archives, save) {
       heading.hidden = section !== "all";
       group.append(heading);
       results.append(group);
-      if (kind === "projects") {
-        group.append(projectList(program.projects));
-      } else {
-        const list = document.createElement("ol");
-        list.id = "study-" + kind;
-        group.append(list);
-        archives.render(list, kind, records[kind].filter(row => program[kind].includes(row.id)));
-      }
+      const list = document.createElement("ol");
+      list.id = "study-" + kind;
+      group.append(list);
+      archives.render(list, kind, records[kind].filter(row => program[kind].includes(row.id)));
     }
   }
   for (const button of programsNav) button.addEventListener("click", () => {
