@@ -10,6 +10,7 @@ window.PortraitEducation = function (root, records, archives, save) {
   const mobile = find(".study-controls select");
   const categories = controls.map(button => button.dataset.work).filter(key => key !== "all");
   const labels = {
+    projects: "Projects & Activities",
     grants: "Research grants", patents: "Patents", awards: "Awards", scholarships: "Scholarships",
     certifications: "Certifications & honors",
     papers: "Papers & manuscripts", talks: "Conference talks"
@@ -68,6 +69,11 @@ window.PortraitEducation = function (root, records, archives, save) {
   }
   const showcase = find(".study-showcase");
   const projects = find(".study-projects");
+  const projectNote = document.createElement("div");
+  projectNote.className = "project-note";
+  projectNote.id = "study-project-note";
+  projectNote.setAttribute("aria-live", "polite");
+  projects.after(projectNote);
   const arrows = find(".project-arrows");
   const icons = find("#project-icons").content;
 
@@ -118,8 +124,26 @@ window.PortraitEducation = function (root, records, archives, save) {
     }
   });
 
+  function toggleNote(button, record) {
+    const open = button.getAttribute("aria-expanded") !== "true";
+    projects.querySelector('[aria-expanded=true]')?.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-expanded", String(open));
+    projectNote.replaceChildren();
+    if (!open) return;
+    const title = document.createElement("h4");
+    const note = document.createElement("p");
+    title.textContent = record.title + " · " + record.date;
+    note.textContent = record.detail;
+    projectNote.append(title, note);
+    if (record.awards.length) {
+      const list = document.createElement("ol");
+      projectNote.append(list);
+      archives.render(list, "awards", records.awards.filter(row => record.awards.includes(row.id)));
+    }
+  }
+
   function printProjects(ids) {
-    showcase.hidden = !ids.length;
+    projectNote.replaceChildren();
     projects.replaceChildren();
     const activities = { "project-mouth-mouse": "mouse", "service-silhouette": "dance" };
     for (const id of ids) {
@@ -131,12 +155,24 @@ window.PortraitEducation = function (root, records, archives, save) {
       const caption = document.createElement("span");
       caption.className = "project-name";
       const activity = activities[id];
-      const entry = activity ? records.extracurricular[activity] : records.projects[id];
+      const note = records.campus?.[id];
+      const entry = activity ? records.extracurricular[activity] : note || records.projects[id];
       if (activity) {
         row.className = activity;
-        link.dataset.page = "extracurricular";
-        link.dataset.activity = activity;
+        if (activity === "mouse") {
+          link.addEventListener("click", () => location.assign(archives.mouseURL));
+        } else {
+          link.dataset.page = "extracurricular";
+          link.dataset.activity = activity;
+        }
         print.append(root.querySelector(".activity." + activity + " .activity-print span").cloneNode(true));
+        caption.textContent = entry.title;
+      } else if (note) {
+        row.className = "campus-project";
+        link.setAttribute("aria-controls", projectNote.id);
+        link.setAttribute("aria-expanded", "false");
+        link.addEventListener("click", () => toggleNote(link, note));
+        print.append(icons.querySelector('[data-icon="' + id + '"]').cloneNode(true));
         caption.textContent = entry.title;
       } else {
         link.dataset.page = "research";
@@ -173,7 +209,6 @@ window.PortraitEducation = function (root, records, archives, save) {
       find(".grade-basis").hidden = cumulative;
       find(".grade-basis").textContent = cumulative ? "" : "Self-calculated from MAE coursework.";
       printPhotos(program.photos);
-      printProjects(program.projects);
       mobile.replaceChildren(new Option("All achievements", "all"));
       for (const button of controls) {
         const kind = button.dataset.work;
@@ -194,8 +229,13 @@ window.PortraitEducation = function (root, records, archives, save) {
     find(".study-controls").hidden = results.hidden = !available.length;
     find(".return-study").hidden = current !== "ucla";
     results.setAttribute("aria-label", program.school + " · " + (labels[section] || "All achievements"));
-    results.replaceChildren();
+    results.replaceChildren(showcase);
+    showcase.hidden = !available.includes("projects") || !["all", "projects"].includes(section);
     for (const kind of section === "all" ? available : [section]) {
+      if (kind === "projects") {
+        printProjects(program.projects);
+        continue;
+      }
       const group = document.createElement("section");
       const heading = document.createElement("h3");
       heading.textContent = labels[kind];

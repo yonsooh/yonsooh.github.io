@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="How Yonsoo Kim and her team at Yonsei built a mouth-operated smartphone controller. Explore prototypes, design drawings, awards and press coverage.">
+  <title>Mouth Mouse · Yonsoo Kim</title>
+  <link rel="icon" href="symbol.webp">
+  <link rel="stylesheet" href="project.css?v=b81377fe2eaa34e3">
+  <script defer src="project.js?v=1d37dbde813c79f8"></script>
+</head>
+<body id="top">
+<header>
+  <a class="back" href="../#/education/bachelors/projects"><span aria-hidden="true">←</span> Yonsoo Kim</a>
+  <nav aria-label="Project sections"><a href="#process">Design</a><a href="#media">Media</a><a href="#awards">Awards</a><a href="#press">Press</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <div>
+      <p class="meta">Yonsei University &nbsp; / &nbsp; 2020 – 2022</p>
+      <h1>Mouth<br>Mouse<span>.</span></h1>
+      <p class="lead">A <mark>mouth-operated joystick</mark> for people who find it difficult to use a smartphone touchscreen.</p>
+      <p class="role">Co-founder · Project manager · Hardware engineer</p>
+      <a class="watch" href="#film">Watch the team demo <span aria-hidden="true">↘</span></a>
+    </div>
+    <figure class="print cover"><img src="hero.webp" fetchpriority="high" alt="White and blue Mouth Mouse product renderings with removable caps"><figcaption>The compact design</figcaption></figure>
+  </div>
+  <section id="process">
+    <p class="meta">01 &nbsp; / &nbsp; Design</p>
+    <h2>From a fingertip to a joystick</h2>
+    <div class="pair">
+      <div><h3>The everyday problem</h3>
+        <p>When classes moved online in 2020, our team started asking how students who couldn’t reliably tap a touchscreen would join in. The same gestures came up outside the classroom, from checking bus routes to making reservations.</p>
+        <p>We interviewed people with physical disabilities and looked at existing assistive devices. I helped translate what we learned into three requirements for a phone controller. It had to <mark>move, click and drag</mark> without requiring a hand on the screen.</p>
+        <p>Our team brought together students in business, architecture, mechanical engineering, astronomy and computer science.</p>
+      </div>
+      <figure class="print"><img src="group.webp" alt="The five members of the Mouth Mouse team at Yonsei"><figcaption>Team Mouth Mouse</figcaption></figure>
+    </div>
+    <div class="pair">
+      <figure class="diagram"><img loading="lazy" src="assembly.webp" alt="Cutaway of the joystick and its internal gear assembly"></figure>
+      <div><h3>Turning motion into a gesture</h3>
+        <p>A small movement of the mouthpiece turns a rack-and-pinion mechanism. Angle sensors measure the motion in four directions. We tested different settings to translate the sensor readings into cursor speed.</p>
+        <p>Moving the stick steers the cursor. A press clicks, and moving while holding the button drags. The controller sends standard Bluetooth HID mouse commands, so the phone can respond without a separate app.</p>
+      </div>
+    </div>
+    <div class="pair">
+      <div><h3>Starting at ten times the size</h3>
+        <p>Before working at mouthpiece scale, we built an oversized prototype with an Arduino and a modular construction kit. The exposed gears let us watch the mechanism as we tested the cursor on a phone.</p>
+        <p><a href="https://youtu.be/VPgKTRMUYlo">See the prototype in action ↗</a></p>
+      </div>
+      <figure class="print"><img loading="lazy" src="prototype.webp" alt="Hand holding the large working prototype with the joystick, gears and wiring exposed"><figcaption>10× working prototype</figcaption></figure>
+    </div>
+    <div class="pair">
+      <figure><img loading="lazy" src="parts.webp" alt="Exploded view of the housing, controller and cap"></figure>
+      <div><h3>Making it smaller</h3>
+        <p>We 3D-printed an early enclosure, then worked with Iru Design on a more compact model. We considered a plastic return mechanism, a removable silicone sleeve for cleaning and a protective cap.</p>
+        <p>We assembled the first small model using plastic, acrylic and silicone. Feedback through vibration or sound and further user testing were next steps in the design.</p>
+      </div>
+    </div>
+  </section>
+  <section id="media">
+    <p class="meta">02 &nbsp; / &nbsp; Project archive</p>
+    <h2>Inside the workshop</h2>
+    <div id="film">
+      <video controls playsinline preload="none" poster="film.webp" width="854" height="480" aria-label="Team demonstration with Korean on-screen text" lang="ko" src="film.mp4"></video>
+      <div><h3>On screen in Sinchon</h3>
+        <p>Our team’s U-PLEX film follows the prototype from a push on the joystick to a moving cursor. The animation shows the gears turning inside the device.</p>
+        <p class="meta">Korean · 1 min 18 sec</p>
+        <p><a href="https://youtu.be/ynOMzatxiNM">Show-Off Festa I ↗</a><br><a href="https://youtu.be/1pyLd9xYaGc">Show-Off Festa II ↗</a></p>
+      </div>
+    </div>
+    <div class="clips">
+      <figure><video controls muted playsinline preload="none" poster="motion.webp" src="motion.mp4" aria-label="Animation of mouthpiece operation"></video><figcaption>How it moves</figcaption></figure>
+      <figure><video controls muted playsinline preload="none" poster="printing.webp" src="printing.mp4" aria-label="3D printing the enclosure"></video><figcaption>Printing the case</figcaption></figure>
+      <figure><video controls muted playsinline preload="none" poster="short.webp" src="short.mp4" aria-label="Ten-second U-PLEX promotion"></video><figcaption>U-PLEX short</figcaption></figure>
+    </div>
+    <details open><summary>Drawings & models <span>12</span></summary><div class="strip"><a href="mechanism.webp"><img loading="lazy" src="mechanism.webp" alt="CAD assembly"></a><a href="mechanism-key.webp"><img loading="lazy" src="mechanism-key.webp" alt="Mechanism components"></a><a href="signal.webp"><img loading="lazy" src="signal.webp" alt="Bluetooth signal path"></a><a href="wiring.webp"><img loading="lazy" src="wiring.webp" alt="Circuit diagram"></a><a href="print.webp"><img loading="lazy" src="print.webp" alt="First printed part"></a><a href="sketch-1.webp"><img loading="lazy" src="sketch-1.webp" alt="Design study 1"></a><a href="sketch-2.webp"><img loading="lazy" src="sketch-2.webp" alt="Design study 2"></a><a href="sketch-3.webp"><img loading="lazy" src="sketch-3.webp" alt="Design study 3"></a><a href="sketch-4.webp"><img loading="lazy" src="sketch-4.webp" alt="Design study 4"></a><a href="plan.webp"><img loading="lazy" src="plan.webp" alt="Dimensioned views"></a><a href="parts.webp"><img loading="lazy" src="parts.webp" alt="Exploded view"></a><a href="model.webp"><img loading="lazy" src="model.webp" alt="Product concept"></a></div></details>
+<details><summary>Poster & graphics <span>4</span></summary><div class="strip"><a href="poster.webp"><img loading="lazy" src="poster.webp" alt="Creative Platform poster"></a><a href="stickers.webp"><img loading="lazy" src="stickers.webp" alt="Team illustration"></a><a href="mark.webp"><img loading="lazy" src="mark.webp" alt="Project logo"></a><a href="banner.webp"><img loading="lazy" src="banner.webp" alt="Campaign banner"></a></div></details>
+<details><summary>Mobile accessibility · Korean <span>11</span></summary><div class="strip"><a href="story-1.webp"><img loading="lazy" src="story-1.webp" alt="Accessibility story 1"></a><a href="story-2.webp"><img loading="lazy" src="story-2.webp" alt="Accessibility story 2"></a><a href="story-3.webp"><img loading="lazy" src="story-3.webp" alt="Accessibility story 3"></a><a href="story-4.webp"><img loading="lazy" src="story-4.webp" alt="Accessibility story 4"></a><a href="story-5.webp"><img loading="lazy" src="story-5.webp" alt="Accessibility story 5"></a><a href="story-6.webp"><img loading="lazy" src="story-6.webp" alt="Accessibility story 6"></a><a href="story-7.webp"><img loading="lazy" src="story-7.webp" alt="Accessibility story 7"></a><a href="story-8.webp"><img loading="lazy" src="story-8.webp" alt="Accessibility story 8"></a><a href="story-9.webp"><img loading="lazy" src="story-9.webp" alt="Accessibility story 9"></a><a href="story-10.webp"><img loading="lazy" src="story-10.webp" alt="Accessibility story 10"></a><a href="story-11.webp"><img loading="lazy" src="story-11.webp" alt="Accessibility story 11"></a></div></details>
+<details><summary>Project journal · Korean <span>10</span></summary><div class="strip"><a href="process-1.webp"><img loading="lazy" src="process-1.webp" alt="Project journal 1"></a><a href="process-2.webp"><img loading="lazy" src="process-2.webp" alt="Project journal 2"></a><a href="process-3.webp"><img loading="lazy" src="process-3.webp" alt="Project journal 3"></a><a href="process-4.webp"><img loading="lazy" src="process-4.webp" alt="Project journal 4"></a><a href="process-5.webp"><img loading="lazy" src="process-5.webp" alt="Project journal 5"></a><a href="process-6.webp"><img loading="lazy" src="process-6.webp" alt="Project journal 6"></a><a href="process-7.webp"><img loading="lazy" src="process-7.webp" alt="Project journal 7"></a><a href="process-8.webp"><img loading="lazy" src="process-8.webp" alt="Project journal 8"></a><a href="process-9.webp"><img loading="lazy" src="process-9.webp" alt="Project journal 9"></a><a href="process-10.webp"><img loading="lazy" src="process-10.webp" alt="Project journal 10"></a></div></details>
+    <p class="social"><a href="https://www.instagram.com/team_mouthmouse/?hl=ko">Team Instagram ↗</a> <a href="https://www.youtube.com/channel/UC9n7KGZ22hT9fB1CcF-EKmg">YouTube channel ↗</a></p>
+  </section>
+  <section id="awards">
+    <p class="meta">03 &nbsp; / &nbsp; Recognition</p>
+    <h2>Patent &amp; awards</h2>
+    <h3>Patent</h3><ol><li><time>2022</time><strong><a href="https://patents.google.com/patent/KR102444613B1/en">Korean patent 10-2444613 ↗</a></strong><span>Co-inventor. Filed on 27 October 2020 and registered on 15 September 2022.</span></li></ol><h3>Awards</h3><ol><li><time>2021</time><strong>2020 IHEI Show-Off Festa II</strong><span>Best Choice Award · External judges selected four of 180 teams.</span></li><li><time>2021</time><strong>IHEI Show-Off Festa II</strong><span>Youth Choice Award · One of ten teams selected by peers and mentees from 196 teams.</span></li><li><time>2021</time><strong>BK21 Graduate Student Entrepreneurship Competition</strong><span>Excellence Award · One of four Excellence recipients.</span></li><li><time>2020</time><strong>Yonsei–Nexon RC Creative Platform</strong><span>Excellence Award · One of four teams among 40.</span></li><li><time>2020</time><strong>Yonsei Campus Town Startup Competition</strong><span>Excellence Award · One of three Excellence recipients.</span></li></ol><h3>Selections & support</h3><ol><li><time>2021</time><strong>IHEI Show-Off Festa I</strong><span>Additional project support following peer review, one of 75 teams from 196.</span></li><li><time>2021</time><strong>IGLOO</strong><span>Selected for startup workspace at Yonsei University.</span></li><li><time>2020</time><strong>Yonsei Campus Town</strong><span>Selected for workspace and development funding, one of 60 teams from 207 applicants.</span></li><li><time>2020</time><strong>IHEI Show-Off Festa I</strong><span>Most Popular Team · One of two teams selected for additional support out of 180.</span></li><li><time>2020</time><strong>S3 · S-Cube</strong><span>Selected for startup office space in Sinchon.</span></li><li><time>2020</time><strong>A-STREAM in Jeju</strong><span>Selected to pitch at the accelerator’s international demo day.</span></li><li><time>2020</time><strong>Yonsei Global IR Project</strong><span>Selected for the university’s international startup program.</span></li></ol>
+  </section>
+  <section id="press">
+    <p class="meta">04 &nbsp; / &nbsp; In the news</p>
+    <h2>Press coverage</h2>
+    <ol class="press" lang="ko"><li><time>2020-12-28</time><strong>한경매거진</strong><a href="https://magazine.hankyung.com/job-joy/article/202012281822b">[연세대 캠퍼스타운 에스큐브 입주기업] 지체장애인이 쉽게 작동할 수 있는 스마트폰 전용 마우스 개발한 황말이오 ↗</a></li><li><time>2020-11-26</time><strong>디지털타임스</strong><a href="https://www.dt.co.kr/article/11351051">황말이오, 지체 장애인용 스마트폰 조종기기 ‘MouthMouse’ 개발 ↗</a></li><li><time>2020-11-19</time><strong>서울경제</strong><a href="https://www.sedaily.com/article/12897564">황말이오 황규현 대표 “신체적 장애가 더는 스마트폰 사용의 장벽이 되지 않았으면 해요” ↗</a></li><li><time>2020-11-10</time><strong>에너지경제</strong><a href="https://www.ekn.kr/web/view.php?key=20201110010002471">연세대 캠퍼스타운사업단, 2020년 창업경진대회 시상식 개최 ↗</a></li><li><time>2020-11-10</time><strong>대학저널</strong><a href="https://www.dhnews.co.kr/news/view/179522146251891">연세대, 스타트업 지원 위한 ‘2020년 창업경진대회 시상식’ ↗</a></li><li><time>2020-11-10</time><strong>조선일보</strong><span>연세대 캠퍼스타운사업단, 2020년 창업경진대회 시상식 개최 <small>· 서지 기록</small></span></li><li><time>2020-11-10</time><strong>중앙일보</strong><span>연세대 캠퍼스타운사업단 창업경진대회 시상…5개 창업팀 최종선발 <small>· 서지 기록</small></span></li><li><time>2020-08-27</time><strong>파이낸셜뉴스</strong><a href="https://www.fnnews.com/news/202008271725290422">연세대 고등교육혁신원, &#x27;대학생 사회혁신 활동&#x27; 중간 발표회 ↗</a></li></ol>
+  </section>
+</main>
+<footer><a href="../#/education/bachelors/projects">← Projects &amp; Activities</a><a href="#top">Back to top ↑</a></footer>
+<dialog aria-label="Project gallery">
+  <div class="tools"><span aria-live="polite"></span><button type="button" data-close>Close ×</button></div>
+  <img alt="">
+  <div class="tools"><button data-step="-1" aria-label="Previous image">← Prev</button><button data-step="1" aria-label="Next image">Next →</button></div>
+</dialog>
+</body>
+</html>

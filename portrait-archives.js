@@ -19,6 +19,7 @@ window.PortraitArchives = function (root, records, media, motion) {
     awards: [{ id: "demo-award", year: "2026", title: "Student presentation award", organization: "Demo", links: [] }]
   };
   const sections = ["papers", "talks", "awards"];
+  const mouseURL = root.classList.contains("published") ? "./mouth-mouse/" : "https://yonsooh.github.io/mouth-mouse/";
   const relatedSections = [...sections, "grants"];
   const models = {
     "pub-ime-2027": 1, "talk-ime-2027": 1, "pub-iac-2026": 3,
@@ -208,13 +209,13 @@ window.PortraitArchives = function (root, records, media, motion) {
     const research = section === "grants" && list.closest("#school-results")
       ? Object.keys(archive.projects).find(id => archive.projects[id].grants?.includes(entry.id))
       : null;
-    if (links.length || entry.project === "project-mouth-mouse" || research) {
+      const mouseAward = section === "awards" && archive.extracurricular?.mouse.awards.includes(entry.id);
+      if (links.length || entry.project === "project-mouth-mouse" || mouseAward || research) {
       const actions = make("div", "paper-actions");
       for (const link of links) actions.append(resourceLink(link, link.label, entry.title));
-      if (entry.project === "project-mouth-mouse") {
-        const project = make("button", "project-link", "Mouth Mouse project");
-        project.dataset.page = "extracurricular";
-        project.dataset.activity = "mouse";
+        if (entry.project === "project-mouth-mouse" || mouseAward) {
+          const project = make("a", "project-link", "Mouth Mouse project");
+          project.href = mouseURL + (mouseAward ? "#awards" : "");
         actions.append(project);
       }
       if (research) {
@@ -329,6 +330,9 @@ window.PortraitArchives = function (root, records, media, motion) {
     }
     const description = root.querySelector(".mouse .activity-description");
     for (const text of mouse.highlights) description.append(make("p", "", text));
+    const story = make("a", "patent-link", "Explore Mouth Mouse →");
+    story.href = mouseURL;
+    description.append(story);
     for (const link of mouse.links || []) description.append(resourceLink(link, link.label, mouse.title, "patent-link"));
     const awards = archive.awards.filter(entry => mouse.awards.includes(entry.id));
     if (awards.length) {
@@ -391,5 +395,5 @@ window.PortraitArchives = function (root, records, media, motion) {
     }
     return selected;
   }
-  return { close, showRelated, render };
+  return { close, showRelated, render, mouseURL };
 };

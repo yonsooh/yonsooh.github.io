@@ -321,6 +321,7 @@
 #yk-studio .years .record p { max-width: 69ch; text-wrap: pretty; }
 #yk-studio .patents .record .patent-number { color: var(--leaf); font-weight: 650; }
 #yk-studio .project-link { text-decoration: underline; text-underline-offset: .23em; }
+#yk-studio .activity-description .patent-link { margin-right: 1em; margin-top: .5em; }
 #yk-studio .award-meta span, #yk-studio .award-parts span { color: var(--leaf); font-weight: 700; font-variant-numeric: tabular-nums; }
 #yk-studio .years summary { font-size: 14px; font-weight: 680; padding: 12px 0; }
 #yk-studio .award-parts li { display: flex; gap: 4px 16px; flex-wrap: wrap; align-items: baseline; font-size: 14px; padding: 6px 0; }
@@ -392,20 +393,20 @@
 #yk-studio .grade-basis { font-size: .9rem; margin-top: .28em; color: var(--body); }
 #yk-studio .return-study { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
 #yk-studio .study-controls { margin-bottom: .7em; }
-#yk-studio .study-controls > div { width: 100%; justify-content: space-between; gap: 0 1cqw; }
-#yk-studio .study-controls button { font-size: clamp(14px,1.62cqw,18px); }
+#yk-studio .study-controls > div { width: 100%; justify-content: space-between; gap: 0 .65cqw; flex-wrap: nowrap; }
+#yk-studio .study-controls button { font-size: clamp(13px,1.46cqw,17px); gap: .28em; white-space: nowrap; }
 #yk-studio .study-controls select {
   display: none; min-height: 44px; width: 100%; background: transparent;
   font: 700 1rem/1.4 YKText,sans-serif; color: var(--ink);
   border: none; border-radius: 0; border-bottom: 2px solid var(--lime);
 }
-#yk-studio #school-results > section + section { margin-top: clamp(1.35rem,3.6cqw,3rem); }
+#yk-studio #school-results > section:not([hidden]) + section { margin-top: clamp(1.35rem,3.6cqw,3rem); }
 #yk-studio #school-results > section > h3, #yk-studio .project-heading h3 {
   color: var(--ink); font-size: clamp(1.15rem,2.3cqw,1.65rem); letter-spacing: -.035em;
   width: fit-content; margin-bottom: .45em;
   background: linear-gradient(transparent 62%,var(--sage) 62% 88%,transparent 88%);
 }
-/* A row of taped prints stays above the filters, including on narrow screens. */
+/* The same strip opens All and the Projects & Activities view. */
 #yk-studio .study-showcase { border-bottom: 1px solid var(--line); margin-bottom: 1em; }
 #yk-studio .project-heading { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
 #yk-studio .project-heading h3 { margin: 0; }
@@ -446,10 +447,17 @@
   width: 78%; stroke: currentColor; stroke-width: 3.6; fill: none;
   stroke-linecap: round; stroke-linejoin: round;
 }
-#yk-studio .study-projects [data-research] .activity-print {
+#yk-studio .study-projects :is([data-research],.campus-project) .activity-print {
   background: var(--grain), radial-gradient(color-mix(in srgb, currentColor 42%,transparent) .65px,transparent 1px) center / 8px 8px, var(--paper);
   background-blend-mode: soft-light, normal;
 }
+#yk-studio .study-projects .campus-project .activity-print { color: #345565; }
+#yk-studio .study-projects .campus-project:nth-child(3n) .activity-print { --paper: #f2e0d7; color: #754739; }
+#yk-studio .study-projects .campus-project:nth-child(3n+1) .activity-print { --paper: #e5edd4; color: var(--leaf); }
+#yk-studio .study-projects [aria-expanded=true] .project-name { background: linear-gradient(transparent 60%,var(--lime) 60% 90%,transparent 90%); }
+#yk-studio .project-note:not(:empty) { padding: 1.3em 0; border-top: 1px dashed var(--line); }
+#yk-studio .project-note p { max-width: 72ch; line-height: 1.55; color: var(--body); margin: .4em 0; }
+#yk-studio .project-note ol { list-style: none; padding: 0; }
 #yk-studio .study-projects [data-research=project-vtdc] .activity-print {
   --paper: color-mix(in srgb,var(--lime) 40%,white); color: var(--leaf);
 }
