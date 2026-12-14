@@ -276,10 +276,10 @@ window.PortraitEducation = function (root, records, archives, save) {
     const examples = records.gallery?.[id] || [];
     const clips = examples.filter(frame => frame.poster);
     const exampleImage = examples.find(frame => frame.name.endsWith(".webp"));
-    if (clips.length) {
+    if (clips.length || exampleImage?.figure_caption) {
       const preview = element("figure", "deck");
       row.append(preview);
-      disposePreview = window.PortraitMedia.mount(preview, clips);
+      disposePreview = window.PortraitMedia.mount(preview, clips.length ? clips : [exampleImage]);
     } else if (exampleImage) {
       const photo = element("img", "sub-photo");
       photo.src = window.PortraitMedia.base + "media/" + exampleImage.name;

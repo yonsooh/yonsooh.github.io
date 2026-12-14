@@ -211,8 +211,9 @@ window.PortraitArchives = function (root, records, media) {
       if (paper) heading.append(resourceLink(paper, entry.title, paper.label, "paper-link"));
       else heading.textContent = entry.title;
       const hasVideo = frames?.some(frame => frame.poster);
-      trigger.append(hasVideo ? "Simulation & figure" : "Figure", make("span", "expand-sign"));
-      trigger.setAttribute("aria-label", (hasVideo ? "Preview simulation and figure for " : "Preview figure for ") + entry.title);
+      const label = hasVideo ? "Simulation & figure" : frames?.length > 1 ? "Figures" : "Figure";
+      trigger.append(label, make("span", "expand-sign"));
+      trigger.setAttribute("aria-label", "Preview " + label.toLowerCase() + " for " + entry.title);
       const actions = make("div", "paper-actions");
       actions.append(trigger);
       for (const link of links) actions.append(resourceLink(link, link.label, entry.title));

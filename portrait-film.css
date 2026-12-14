@@ -499,6 +499,12 @@
 }
 #yk-studio .post .frame-caption { min-height: 6.1em; padding-inline: 0; }
 #yk-studio .frame-credit { display: block; color: var(--blue); margin-top: 5px; font-size: .79em; font-weight: 550; }
+#yk-studio .paper-caption {
+  display: flex; flex-direction: column; gap: .3em; line-height: 1.45; font-weight: 450;
+}
+#yk-studio .paper-caption .frame-credit { order: -1; margin: 0; font-size: .86em; font-weight: 700; }
+#yk-studio .paper-caption math { font-family: "Cambria Math", math; }
+#yk-studio .frame-dialog .paper-caption { max-width: 78ch; margin: auto; padding-bottom: 14px; }
 #yk-studio .frame-dialog {
   width: min(96vw, 1600px); max-width: none; max-height: 96dvh;
   border: 0; margin: auto; background: white; color: var(--ink); padding: 0;
@@ -517,7 +523,11 @@
 #yk-studio .frame-dialog .post-foot button { min-width: 50px; }
 @media (max-height: 520px) {
   #yk-studio .frame-dialog .frame-image { max-height: calc(96dvh - 92px); }
-  #yk-studio .frame-dialog .frame-caption { display: none; }
+  #yk-studio .frame-dialog .frame-caption:not(.paper-caption) { display: none; }
+  #yk-studio .frame-dialog .paper-caption { font-size: 14px; padding-block: 6px; }
+  #yk-studio .frame-dialog:has(.paper-caption) .frame-stage:not(.magnified) .frame-image {
+    max-height: max(120px, calc(96dvh - 185px));
+  }
 }
 
 #yk-studio :is(.sub-preview,.campus-activity) svg { width: 76px; fill: none; stroke: var(--blue); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }

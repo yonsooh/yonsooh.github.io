@@ -18,6 +18,30 @@ window.PortraitMedia = (() => {
     return el;
   };
 
+  // Preserve stacked indices from the paper without treating source text as HTML.
+  function printCaption(title, text) {
+    const expression = text.match(/\([^()]*_\{[^()]*\)/);
+    if (!expression) {
+      title.textContent = text;
+      return;
+    }
+    const math = (tag, value) => {
+      const el = document.createElementNS("http://www.w3.org/1998/Math/MathML", tag);
+      if (value) el.textContent = value;
+      return el;
+    };
+    const formula = math("math");
+    let offset = 0;
+    for (const match of expression[0].matchAll(/([A-Za-z])_\{([A-Za-z,]+)\}\^\{([A-Za-z]+)\}/g)) {
+      const term = math("msubsup");
+      term.append(math("mi", match[1]), math("mtext", match[2]), math("mtext", match[3]));
+      formula.append(math("mo", expression[0].slice(offset, match.index).trim()), term);
+      offset = match.index + match[0].length;
+    }
+    formula.append(math("mo", expression[0].slice(offset)));
+    title.replaceChildren(text.slice(0, expression.index), formula, text.slice(expression.index + expression[0].length));
+  }
+
   function mount(host, frames, options = {}) {
     const { folder = "media", autoplay = false, start = 0, onChange } = options;
     host.replaceChildren();
@@ -198,7 +222,8 @@ window.PortraitMedia = (() => {
         current = zoom;
       }
       if (stage.firstChild !== current) stage.replaceChildren(current);
-      title.textContent = frame.caption;
+      caption.classList.toggle("paper-caption", Boolean(frame.figure_caption));
+      printCaption(title, frame.figure_caption || frame.caption);
       credit.textContent = frame.reference || "";
       caption.hidden = folder === "coursework";
       count.textContent = (pos + 1) + " / " + frames.length;
