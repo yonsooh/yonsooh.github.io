@@ -392,6 +392,30 @@
 #yk-studio .grade-basis { font-size: .9rem; margin-top: .28em; color: var(--body); }
 #yk-studio .return-study { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
 #yk-studio .study-controls { margin-bottom: .7em; }
+#yk-studio .study-controls > div { width: 100%; justify-content: space-between; gap: 0 1cqw; }
+#yk-studio .study-controls button { font-size: clamp(14px,1.62cqw,18px); }
+#yk-studio .study-controls select {
+  display: none; min-height: 44px; width: 100%; background: transparent;
+  font: 700 1rem/1.4 YKText,sans-serif; color: var(--ink);
+  border: none; border-radius: 0; border-bottom: 2px solid var(--lime);
+}
+#yk-studio #school-results > section + section { margin-top: clamp(1.35rem,3.6cqw,3rem); }
+#yk-studio #school-results > section > h3 {
+  color: var(--ink); font-size: clamp(1.15rem,2.3cqw,1.65rem); letter-spacing: -.035em;
+  width: fit-content; margin-bottom: .45em;
+  background: linear-gradient(transparent 62%,var(--sage) 62% 88%,transparent 88%);
+}
+#yk-studio .study-projects { padding: 0; margin: 0; list-style: none; }
+#yk-studio .study-projects li {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 1em;
+  border-top: 1px solid var(--line); padding: .45em 0;
+}
+#yk-studio .study-projects button {
+  text-align: left; line-height: 1.35; font-weight: 700; color: var(--blue); text-wrap: pretty;
+}
+#yk-studio .study-projects button::after { content: " ↗"; color: var(--leaf); }
+#yk-studio .study-projects button:hover { text-decoration: underline; text-underline-offset: .2em; }
+#yk-studio .study-projects span { font-size: .9rem; color: var(--body); }
 #yk-studio .scrapbook {
   position: relative; isolation: isolate; grid-column: 2; grid-row: 1 / 4;
   align-self: center; width: 97%; aspect-ratio: 1.24; container-type: inline-size;
@@ -441,8 +465,9 @@
 #yk-studio .photo-view div { display: flex; align-items: center; justify-content: space-between; gap: .5em; min-height: 46px; }
 #yk-studio .photo-view span { font: 400 1.7rem/1 var(--hand); margin: auto; }
 body:has(#yk-studio .photo-view[open]) { overflow: hidden; }
-@container (max-width: 370px) {
-  #yk-studio .related-controls.study-controls > div { display: grid; grid-template-columns: auto auto; gap: 0 24px; justify-items: start; }
+@container (max-width: 790px) {
+  #yk-studio .related-controls.study-controls > div { display: none; }
+  #yk-studio .study-controls select { display: block; }
 }
 #yk-studio #credentials > section > h3 { font-size: clamp(1.2rem,2.2cqw,1.6rem); margin-bottom: .45em; letter-spacing: -.03em; }
 #yk-studio #credentials > section + section { margin-top: 1.5em; }
@@ -452,7 +477,6 @@ body:has(#yk-studio .photo-view[open]) { overflow: hidden; }
   #yk-studio .study-switch { gap: 0 4.5cqw; margin: 15px 0 18px; }
   #yk-studio .study-switch button { font-size: clamp(.875rem,3.8cqw,1.1rem); }
   #yk-studio .scrapbook { grid-row: auto; grid-column: auto; width: 96%; max-width: 420px; justify-self: center; margin: 28px 0 14px; }
-  #yk-studio .study-controls > div { gap: 0 15px; }
   #yk-studio .grade { margin-top: .5em; }
 }
 

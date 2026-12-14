@@ -122,10 +122,28 @@
   motion.addEventListener("change", () => {
     if (motion.matches) { playing = false; showSlide(slide); }
   });
-  for (const b of every("[data-page]")) b.addEventListener("click", () => {
+  // Links within Education are rebuilt when the program or category changes.
+  root.addEventListener("click", event => {
+    const b = event.target.closest("[data-page]");
+    if (!b) return;
     showPage(b.dataset.page);
-    if (b.classList.contains("study-link")) find(".topics [aria-pressed=true]").focus({ preventScroll: true });
-    else if (b.classList.contains("project-link") || (b.closest("nav") && menu.offsetWidth)) focusNavigation();
+    if (b.dataset.research) {
+      const target = find('.topics [data-project="' + b.dataset.research + '"]');
+      showTopic(Number(target.dataset.topic), 0, b.dataset.workType || "papers");
+      if (b.dataset.workType) {
+        find("#related [aria-pressed=true]").focus({ preventScroll: true });
+        find("#related").scrollIntoView({ block: "start" });
+      } else {
+        target.focus({ preventScroll: true });
+        find("header").scrollIntoView({ block: "start" });
+      }
+    } else if (b.dataset.activity) {
+      const item = find(".activity." + b.dataset.activity);
+      item.tabIndex = -1;
+      item.focus({ preventScroll: true });
+      item.scrollIntoView({ block: "start" });
+    } else if (b.classList.contains("study-link")) find(".topics [aria-pressed=true]").focus({ preventScroll: true });
+    else if (b.closest("nav") && menu.offsetWidth) focusNavigation();
     save();
   });
   for (const b of every("[data-topic]")) b.addEventListener("click", () => {
@@ -178,14 +196,14 @@
     PortraitTheme.watch(root);
     function openRoute() {
       const legacy = {
-        grants: "research/ime/grants", scholarships: "education/masters",
+        grants: "research/ime/grants", scholarships: "education/masters/scholarships",
         patents: "credentials/patents", certifications: "credentials/certifications"
       };
       const old = location.hash.slice(2);
       if (Object.hasOwn(legacy, old)) history.replaceState(null, "", "#/" + legacy[old]);
       const [, name, slug, work] = location.hash.split("/");
       const selected = every("[data-project]").find(b => b.dataset.project === "project-" + slug);
-      showPage(name || "about", slug || "masters", work || "scholarships");
+      showPage(name || "about", slug || "masters", work || "all");
       showTopic(Number(selected?.dataset.topic || 0), 0, work || "papers");
       window.scrollTo(0, 0);
       if (name === "credentials" && ["patents", "certifications"].includes(slug)) {
@@ -193,6 +211,12 @@
       }
       if (name === "research" && work === "grants" && related === "grants") {
         find("#related").scrollIntoView({ block: "nearest" });
+      }
+      if (name === "education" && work && !find(".study-controls").hidden) {
+        const filters = find(".study-controls");
+        if (filters.getBoundingClientRect().bottom + 250 > window.innerHeight) {
+          filters.scrollIntoView({ block: "start" });
+        }
       }
     }
     window.addEventListener("popstate", openRoute);

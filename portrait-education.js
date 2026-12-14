@@ -7,6 +7,13 @@ window.PortraitEducation = function (root, records, archives, save) {
   const find = selector => page.querySelector(selector);
   const programsNav = [...page.querySelectorAll("[data-program]")];
   const controls = [...page.querySelectorAll("[data-work]")];
+  const mobile = find(".study-controls select");
+  const categories = controls.map(button => button.dataset.work).filter(key => key !== "all");
+  const labels = {
+    grants: "Research grants", patents: "Patents", awards: "Awards", scholarships: "Scholarships",
+    certifications: "Certifications & honors", projects: "Projects & activities",
+    papers: "Papers & manuscripts", talks: "Conference talks"
+  };
   const album = find(".scrapbook");
   const viewer = find(".photo-view");
   const results = find("#school-results");
@@ -59,6 +66,35 @@ window.PortraitEducation = function (root, records, archives, save) {
       album.append(print);
     });
   }
+  function projectList(ids) {
+    const list = document.createElement("ul");
+    list.className = "study-projects";
+    const activities = { "project-mouth-mouse": "mouse", "service-silhouette": "dance" };
+    for (const id of ids) {
+      const row = document.createElement("li");
+      const link = document.createElement("button");
+      const activity = activities[id];
+      const entry = activity ? records.extracurricular[activity] : records.projects[id];
+      if (activity) {
+        link.dataset.page = "extracurricular";
+        link.dataset.activity = activity;
+        link.textContent = entry.title;
+      } else {
+        link.dataset.page = "research";
+        link.dataset.research = id;
+        link.textContent = root.querySelector('.topics [data-project="' + id + '"] span').textContent;
+      }
+      row.append(link);
+      if (entry.role) {
+        const note = document.createElement("span");
+        note.textContent = [entry.date, entry.role].filter(Boolean).join(" · ");
+        row.append(note);
+      }
+      list.append(row);
+    }
+    return list;
+  }
+
   function show(slug = current, requested = section) {
     const key = programsNav.some(b => b.dataset.program === slug) ? slug : "masters";
     const program = programs[key];
@@ -75,42 +111,64 @@ window.PortraitEducation = function (root, records, archives, save) {
       find(".grade-basis").hidden = cumulative;
       find(".grade-basis").textContent = cumulative ? "" : "Self-calculated from MAE coursework.";
       printPhotos(program.photos);
+      mobile.replaceChildren(new Option("All achievements", "all"));
+      for (const button of controls) {
+        const kind = button.dataset.work;
+        if (kind === "all") continue;
+        const count = program[kind].length;
+        button.hidden = !count;
+        button.querySelector("b").textContent = count;
+        if (count) mobile.add(new Option(labels[kind] + " (" + count + ")", kind));
+      }
     }
     archives.close();
-    const available = controls.map(b => b.dataset.work).filter(k => program[k].length);
-    section = available.includes(requested) ? requested : available[0];
+    const available = categories.filter(k => program[k].length);
+    section = available.includes(requested) ? requested : "all";
+    mobile.value = section;
     for (const button of controls) {
-      const k = button.dataset.work;
-      button.hidden = !program[k].length;
-      button.setAttribute("aria-pressed", String(section === k));
-      button.querySelector("b").textContent = program[k].length;
+      button.setAttribute("aria-pressed", String(section === button.dataset.work));
     }
-    find(".study-controls").hidden = results.hidden = !section;
+    find(".study-controls").hidden = results.hidden = !available.length;
     find(".return-study").hidden = current !== "ucla";
-    if (section) {
-      results.setAttribute("aria-label", program.school + " · " + section);
-      archives.render(results, section, records[section].filter(row => program[section].includes(row.id)));
-    } else {
-      results.replaceChildren();
-      results.removeAttribute("aria-label");
+    results.setAttribute("aria-label", program.school + " · " + (labels[section] || "All achievements"));
+    results.replaceChildren();
+    for (const kind of section === "all" ? available : [section]) {
+      const group = document.createElement("section");
+      const heading = document.createElement("h3");
+      heading.textContent = labels[kind];
+      heading.hidden = section !== "all";
+      group.append(heading);
+      results.append(group);
+      if (kind === "projects") {
+        group.append(projectList(program.projects));
+      } else {
+        const list = document.createElement("ol");
+        list.id = "study-" + kind;
+        group.append(list);
+        archives.render(list, kind, records[kind].filter(row => program[kind].includes(row.id)));
+      }
     }
   }
   for (const button of programsNav) button.addEventListener("click", () => {
-    show(button.dataset.program, "scholarships");
+    show(button.dataset.program, "all");
     save();
   });
   for (const button of controls) button.addEventListener("click", () => {
     show(current, button.dataset.work);
     save();
   });
+  mobile.addEventListener("change", () => {
+    show(current, mobile.value);
+    save();
+  });
   find(".return-study").addEventListener("click", () => {
-    show("bachelors", "scholarships");
+    show("bachelors", "all");
     find("[data-program=bachelors]").focus();
     page.scrollIntoView({ block: "start" });
     save();
   });
   function route() {
-    return "/" + current + (section && section !== "scholarships" ? "/" + section : "");
+    return "/" + current + (section === "all" ? "" : "/" + section);
   }
   return { show, route, viewer };
 };

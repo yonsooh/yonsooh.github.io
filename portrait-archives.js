@@ -205,12 +205,24 @@ window.PortraitArchives = function (root, records, media, motion) {
       details.append(parts);
       item.append(details);
     }
-    if (links.length || entry.project === "project-mouth-mouse") {
+    const research = section === "grants" && list.closest("#school-results")
+      ? Object.keys(archive.projects).find(id => archive.projects[id].grants?.includes(entry.id))
+      : null;
+    if (links.length || entry.project === "project-mouth-mouse" || research) {
       const actions = make("div", "paper-actions");
       for (const link of links) actions.append(resourceLink(link, link.label, entry.title));
       if (entry.project === "project-mouth-mouse") {
         const project = make("button", "project-link", "Mouth Mouse project");
         project.dataset.page = "extracurricular";
+        project.dataset.activity = "mouse";
+        actions.append(project);
+      }
+      if (research) {
+        const title = root.querySelector('.topics [data-project="' + research + '"] span').textContent;
+        const project = make("button", "project-link", title);
+        project.dataset.page = "research";
+        project.dataset.research = research;
+        project.dataset.workType = section;
         actions.append(project);
       }
       item.append(actions);
