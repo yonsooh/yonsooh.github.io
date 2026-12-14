@@ -8,6 +8,7 @@ function show(position) {
   current = (position + group.length) % group.length;
   const frame = group[current];
   slide.src = frame.href;
+  viewer.scrollTop = 0;
   slide.alt = frame.querySelector("img").alt;
   label.textContent = slide.alt + " · " + (current + 1) + " / " + group.length;
   if (!viewer.open) viewer.showModal();

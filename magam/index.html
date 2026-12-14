@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Ma:Gam · Yonsoo Kim</title>
+  <link rel="icon" href="../yk.svg">
+  <link rel="stylesheet" href="../stories/stories.css?v=0159269362d27add">
+  <script defer src="../mouth-mouse/project.js?v=37694b1bd6974c03"></script>
+</head>
+<body id="top" class="magam">
+<header>
+  <a class="back" href="../#/education/bachelors/projects">← Yonsoo Kim</a>
+  <nav aria-label="More projects"><a href="../#/extracurricular">Activities</a><a href="#media">Gallery</a><a href="#awards">Recognition</a></nav>
+</header>
+<main>
+<div class="hero">
+  <div>
+    <p class="meta">PinkCow Lab · February 2021</p>
+    <h1>Ma:Gam<span>.</span></h1>
+    <p class="lead">Could a subway gate give a passenger a <mark>quiet reminder</mark> to adjust their mask?</p>
+    <p class="role" lang="ko">마감 · 마스크 감지</p>
+    <a class="watch" href="#prototype">Watch the prototype <span>↓</span></a>
+  </div>
+  <figure class="print cover"><img src="../stories/magam-demo.webp" alt="A passenger facing a laptop and a red light on the model transit card reader"><figcaption>At the gate</figcaption></figure>
+</div>
+<section id="prototype">
+  <p class="meta">01 &nbsp; / &nbsp; A transit experiment</p>
+  <h2>One tap, two lights</h2>
+  <div class="pair">
+    <video controls playsinline preload="none" poster="../stories/magam-demo.webp" aria-label="Ma:Gam hardware demonstration" src="../stories/magam-demo.mp4"></video>
+    <div><h3>Testing the card reader</h3>
+      <p>In our 2021 KPMG Ideathon project, we wanted to give riders feedback before they boarded a crowded train. We built a tabletop model with a camera, a laptop and a light beside the card reader.</p>
+      <p>When the rider lowers the mask in the demo, the light changes from blue to red. Pulling it back over the nose turns the light blue again.</p>
+    </div>
+  </div>
+</section>
+<section id="media">
+  <p class="meta">02 &nbsp; / &nbsp; Design &amp; software</p>
+  <h2>What the camera saw</h2>
+  <div class="pair">
+    <div><h3>Looking for an exposed nose</h3>
+      <p>Our team used OpenCV to look for a face and a visible nose within the face region. The browser demo let a user choose a camera and see the result on screen.</p>
+      <p>We treated a missing face detection as a sign that the mask might be covering the face. That assumption also meant a missed detection could give the wrong answer.</p>
+    </div>
+    <figure class="print"><img loading="lazy" src="../stories/detection.webp" alt="Detection regions and a sketch of a transit warning"><figcaption>Camera studies</figcaption></figure>
+  </div>
+  <div class="video-pair">
+    <figure><video controls muted playsinline preload="none" poster="../stories/why.webp" aria-label="Original project motivation in Korean" src="../stories/why.mp4"></video><figcaption>Why we built it</figcaption></figure>
+    <figure><video controls muted playsinline preload="none" poster="../stories/how.webp" aria-label="Original mask detection explainer in Korean" src="../stories/how.mp4"></video><figcaption>How it worked</figcaption></figure>
+  </div>
+  <h3>From the presentation</h3>
+  <p>We sketched two ways to give feedback, through an announcement in the station or a light at the gate. The team also explored how transit operators could use the software with existing cameras.</p>
+  <div class="strip" aria-label="Transit concepts and technical notes"><a href="../stories/station.webp"><img loading="lazy" src="../stories/station.webp" alt="Transit concepts and technical notes · 1"></a><a href="../stories/gate.webp"><img loading="lazy" src="../stories/gate.webp" alt="Transit concepts and technical notes · 2"></a><a href="../stories/nose.webp"><img loading="lazy" src="../stories/nose.webp" alt="Transit concepts and technical notes · 3"></a><a href="../stories/web.webp"><img loading="lazy" src="../stories/web.webp" alt="Transit concepts and technical notes · 4"></a><a href="../stories/magam.webp"><img loading="lazy" src="../stories/magam.webp" alt="Transit concepts and technical notes · 5"></a></div>
+  <details><summary>Proposed uses and business model</summary><div class="strip" aria-label="Project proposal"><a href="../stories/benefits.webp"><img loading="lazy" src="../stories/benefits.webp" alt="Project proposal · 1"></a><a href="../stories/hardware.webp"><img loading="lazy" src="../stories/hardware.webp" alt="Project proposal · 2"></a><a href="../stories/future.webp"><img loading="lazy" src="../stories/future.webp" alt="Project proposal · 3"></a><a href="../stories/service.webp"><img loading="lazy" src="../stories/service.webp" alt="Project proposal · 4"></a><a href="../stories/concept.webp"><img loading="lazy" src="../stories/concept.webp" alt="Project proposal · 5"></a></div></details>
+</section>
+<section id="awards">
+  <p class="meta">03 &nbsp; / &nbsp; Recognition</p><h2>KPMG Ideathon</h2>
+  <ol><li><time>2021</time><strong>Excellence Prize</strong><span>Korean finals · Third place for Ma:Gam</span></li></ol>
+</section>
+
+</main>
+<footer><a href="../#/education/bachelors/projects">← Projects &amp; Activities</a><a href="#top">Back to top ↑</a></footer>
+<dialog aria-label="Project gallery">
+  <div class="tools"><span aria-live="polite"></span><button type="button" data-close>Close ×</button></div>
+  <img alt="">
+  <div class="tools"><button data-step="-1" aria-label="Previous image">← Prev</button><button data-step="1" aria-label="Next image">Next →</button></div>
+</dialog>
+</body>
+</html>

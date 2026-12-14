@@ -319,7 +319,7 @@
 }
 #yk-studio .award-meta mark { color: var(--ink); font-weight: 750; }
 #yk-studio .years .record p { max-width: 69ch; text-wrap: pretty; }
-#yk-studio .patents .record .patent-number { color: var(--leaf); font-weight: 650; }
+#yk-studio :is(.patents, .credentials) .record .patent-number { color: var(--leaf); font-weight: 650; }
 #yk-studio .project-link { text-decoration: underline; text-underline-offset: .23em; }
 #yk-studio .activity-description .patent-link { margin-right: 1em; margin-top: .5em; }
 #yk-studio .award-meta span, #yk-studio .award-parts span { color: var(--leaf); font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -415,7 +415,7 @@
 #yk-studio .project-arrows button:disabled { opacity: .28; cursor: default; }
 #yk-studio .project-arrows svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 #yk-studio .study-projects {
-  --gap: clamp(8px,1.6cqw,22px); --columns: 4;
+  --gap: clamp(8px,1.6cqw,22px); --columns: 5;
   display: flex; justify-content: safe center; gap: var(--gap);
   padding: 0; margin: 0; list-style: none; overflow-x: auto; overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory; scrollbar-width: none;
@@ -455,7 +455,44 @@
 #yk-studio .study-projects .campus-project:nth-child(3n) .activity-print { --paper: #f2e0d7; color: #754739; }
 #yk-studio .study-projects .campus-project:nth-child(3n+1) .activity-print { --paper: #e5edd4; color: var(--leaf); }
 #yk-studio .study-projects [aria-expanded=true] .project-name { background: linear-gradient(transparent 60%,var(--lime) 60% 90%,transparent 90%); }
-#yk-studio .project-note:not(:empty) { padding: 1.3em 0; border-top: 1px dashed var(--line); }
+#yk-studio .project-note:not(:empty) { padding: 1.15em 0 1.75em; border-top: 1px dashed var(--line); }
+#yk-studio .project-note :is(h4,h5) { margin: 0; letter-spacing: -.03em; line-height: 1.2; font-size: clamp(20px,2.25cqw,26px); }
+#yk-studio .preview-bar { margin-bottom: .6em; }
+#yk-studio .sub-copy { flex: 1; min-width: 0; }
+#yk-studio .sub-copy h5 { margin-bottom: .32em; }
+#yk-studio .project-note .sub-copy .year { display: block; }
+#yk-studio .project-note .sub-copy .year > h3 { display: none; }
+#yk-studio .project-note .sub-copy .record h4 { font-size: 1.05em; margin-top: .25em; }
+#yk-studio .project-note h4 { font-size: clamp(25px,3cqw,34px); }
+#yk-studio .preview-bar, #yk-studio .preview-row, #yk-studio .sub-preview {
+  display: flex; gap: 2em; justify-content: space-between; align-items: center;
+}
+#yk-studio .preview-close { font-size: 25px; min-width: 44px; color: var(--leaf); }
+#yk-studio .project-note :is(small,.lab) { font-size: .94em; color: var(--blue); font-weight: 650; }
+#yk-studio .preview-link { display: inline-block; font-weight: 750; margin-top: .45em; color: var(--leaf); text-decoration: underline; text-underline-offset: .24em; }
+#yk-studio .sub-options { display: flex; gap: .1em 1.35em; flex-wrap: wrap; margin: .8em 0 1em; border-bottom: 1px solid var(--line); }
+#yk-studio .sub-options button { font-weight: 700; min-height: 44px; border-bottom: 3px solid transparent; }
+#yk-studio .sub-options [aria-pressed=true] { border-color: var(--lime); color: var(--leaf); }
+#yk-studio .sub-photo { width: min(32%,280px); height: 172px; object-fit: contain; background: #f6f7f4; }
+#yk-studio .deck {
+  flex: 0 0 45%; margin: 0; text-align: center; display: grid; justify-items: center;
+  background: #f6f8f3; border: 1px solid var(--line); align-content: center; aspect-ratio: 16/9;
+}
+#yk-studio .deck img { width: 100%; }
+#yk-studio .deck figcaption { font-size: .88rem; font-weight: 650; color: var(--leaf); }
+#yk-studio .deck button { width: 48px; }
+#yk-studio :is(.sub-preview,.campus-activity) svg { width: 76px; fill: none; stroke: var(--blue); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#yk-studio .sub-preview > svg { flex: 0 0 16%; max-height: 104px; }
+#yk-studio .campus-activity svg { width: 68%; }
+#yk-studio .campus-activity:nth-child(even) .activity-print { transform: rotate(3deg); background-color: var(--sage); }
+#yk-studio .campus-activity .activity-description { display: flex; flex-wrap: wrap; gap: .5em 1.3em; }
+#yk-studio .campus-activity .activity-description p { width: 100%; }
+@container (max-width: 620px) {
+  #yk-studio :is(.preview-row,.sub-preview) { flex-direction: column; align-items: stretch; gap: 1em; }
+  #yk-studio .deck { width: 100%; flex-basis: auto; }
+  #yk-studio .sub-photo { width: 100%; }
+  #yk-studio .sub-preview > svg { display: none; }
+}
 #yk-studio .project-note p { max-width: 72ch; line-height: 1.55; color: var(--body); margin: .4em 0; }
 #yk-studio .project-note ol { list-style: none; padding: 0; }
 #yk-studio .study-projects [data-research=project-vtdc] .activity-print {
@@ -474,8 +511,8 @@
   max-width: 100%; font-size: clamp(.85rem,7.2cqw,1.1rem); font-weight: 700;
   letter-spacing: -.02em; line-height: 1.27; text-wrap: balance;
 }
-#yk-studio .study-projects button:is(:hover,:focus-visible) .activity-print { transform: translateY(-4px); }
-#yk-studio .study-projects button:is(:hover,:focus-visible) .project-name { color: var(--leaf); }
+#yk-studio .has-preview .study-projects button:is(:hover,:focus-visible) .activity-print { transform: translateY(-4px); }
+#yk-studio .has-preview .study-projects button:is(:hover,:focus-visible) .project-name { color: var(--leaf); }
 @media (prefers-reduced-motion: no-preference) {
   #yk-studio .study-projects { scroll-behavior: smooth; }
   #yk-studio .study-projects .activity-print { transition: transform .2s ease; }

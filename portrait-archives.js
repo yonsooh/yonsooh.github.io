@@ -19,7 +19,16 @@ window.PortraitArchives = function (root, records, media, motion) {
     awards: [{ id: "demo-award", year: "2026", title: "Student presentation award", organization: "Demo", links: [] }]
   };
   const sections = ["papers", "talks", "awards"];
-  const mouseURL = root.classList.contains("published") ? "./mouth-mouse/" : "https://yonsooh.github.io/mouth-mouse/";
+  const pages = {
+    "project-mouth-mouse": "mouth-mouse/", "project-magam": "magam/",
+    "project-co2gather": "co2gather/", "team-sparklink": "sparklink/",
+    "project-dameum": "sparklink/#dameum", "project-ghostbusters": "sparklink/#ghostbusters",
+    "project-funding-clinic": "sparklink/#clinic"
+  };
+  function projectURL(id) {
+    return pages[id] && (root.classList.contains("published") ? "./" : "https://yonsooh.github.io/") + pages[id];
+  }
+  const mouseURL = projectURL("project-mouth-mouse");
   const relatedSections = [...sections, "grants"];
   const models = {
     "pub-ime-2027": 1, "talk-ime-2027": 1, "pub-iac-2026": 3,
@@ -206,13 +215,20 @@ window.PortraitArchives = function (root, records, media, motion) {
       details.append(parts);
       item.append(details);
     }
-    const research = section === "grants" && list.closest("#school-results")
+    const research = (section === "grants" || entry.credentialKind === "grants") && list.closest("#school-results")
       ? Object.keys(archive.projects).find(id => archive.projects[id].grants?.includes(entry.id))
       : null;
       const mouseAward = section === "awards" && archive.extracurricular?.mouse.awards.includes(entry.id);
-      if (links.length || entry.project === "project-mouth-mouse" || mouseAward || research) {
+    const campusID = section === "awards" && Object.keys(archive.campus || {})
+      .find(id => pages[id] && archive.campus[id].awards.includes(entry.id));
+    if (links.length || entry.project === "project-mouth-mouse" || mouseAward || research || campusID) {
       const actions = make("div", "paper-actions");
       for (const link of links) actions.append(resourceLink(link, link.label, entry.title));
+      if (campusID) {
+        const project = make("a", "project-link", archive.campus[campusID].title + " project");
+        project.href = projectURL(campusID) + "#awards";
+        actions.append(project);
+      }
         if (entry.project === "project-mouth-mouse" || mouseAward) {
           const project = make("a", "project-link", "Mouth Mouse project");
           project.href = mouseURL + (mouseAward ? "#awards" : "");
@@ -223,7 +239,7 @@ window.PortraitArchives = function (root, records, media, motion) {
         const project = make("button", "project-link", title);
         project.dataset.page = "research";
         project.dataset.research = research;
-        project.dataset.workType = section;
+        project.dataset.workType = entry.credentialKind || section;
         actions.append(project);
       }
       item.append(actions);
@@ -321,6 +337,38 @@ window.PortraitArchives = function (root, records, media, motion) {
   if (archive.extracurricular) {
     root.querySelector("nav [data-page=extracurricular]").hidden = false;
     const { mouse, dance } = archive.extracurricular;
+    const activities = root.querySelector("#extracurricular");
+    const groups = archive.education?.bachelors.groups || {};
+    const icons = root.querySelector("#project-icons").content;
+    for (const id of ["team-sparklink", "project-co2gather", "project-magam", "council", "service-peer-mentor"]) {
+      const entry = archive.campus?.[id];
+      const members = groups[id] || [];
+      if (!entry && !members.length) continue;
+      const article = make("article", "activity campus-activity");
+      const print = make("div", "activity-print");
+      print.setAttribute("aria-hidden", "true");
+      print.append(icons.querySelector('[data-icon="' + id + '"]').cloneNode(true));
+      const content = make("div", "");
+      content.append(make("p", "activity-meta", entry?.date || "Yonsei University"),
+        make("h3", "", entry?.title || "Student Council"));
+      if (entry) content.append(make("p", "activity-role", entry.detail));
+      const links = make("div", "activity-description");
+      for (const key of [id, ...members]) {
+        const item = archive.campus[key];
+        if (pages[key]) {
+          const link = make("a", "patent-link", (key === id ? "Explore " : "") + item.title + " ↗");
+          link.href = projectURL(key);
+          links.append(link);
+        } else if (item && key !== id) {
+          const p = make("p", "");
+          p.append(make("strong", "", item.title + " · " + item.date), document.createElement("br"), item.detail);
+          links.append(p);
+        }
+      }
+      content.append(links);
+      article.append(print, content);
+      activities.append(article);
+    }
     for (const [key, entry] of Object.entries({ mouse, dance })) {
       const article = root.querySelector(".activity." + key);
       article.querySelector(".activity-meta").textContent =
@@ -395,5 +443,5 @@ window.PortraitArchives = function (root, records, media, motion) {
     }
     return selected;
   }
-  return { close, showRelated, render, mouseURL };
+  return { close, showRelated, render, mouseURL, projectURL };
 };
