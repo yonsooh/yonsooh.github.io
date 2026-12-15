@@ -1,0 +1,31 @@
+#yk-privacy, #yk-studio #yk-privacy {
+  background: transparent; color: inherit; border: 0; padding: 6px 0;
+  font: inherit; font-size: 13px; font-weight: 500;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+footer:has(#yk-privacy) { flex-wrap: wrap; }
+body:has(#yk-consent:not([hidden])) { padding-bottom: 8rem; }
+#yk-consent:not([hidden]) {
+  box-sizing: border-box; position: fixed; z-index: 40;
+  left: 50%; transform: translateX(-50%); bottom: max(12px, env(safe-area-inset-bottom));
+  width: min(800px, 94vw); max-height: 80dvh; overflow: auto;
+  background: white; color: #303635; border: 1px solid #d5dbd0;
+  box-shadow: 0 5px 26px #1b311e1c; padding: 15px 19px;
+  display: flex; align-items: center; gap: 16px;
+  font: 400 14px/1.45 "DM Sans", YKText, system-ui, sans-serif;
+}
+#yk-consent p { margin: 0; font: inherit; color: inherit; }
+#yk-consent a { color: #425626; font-weight: 650; text-decoration: underline; text-underline-offset: 2px; }
+#yk-consent div { display: flex; gap: 10px; }
+#yk-consent button {
+  background: #f5f8ef; border: 1px solid #ccd4bb; padding: 0 14px; min-height: 42px;
+  font: inherit; font-weight: 650; color: #38491e; min-width: 84px; cursor: pointer;
+}
+#yk-consent button:is(:hover,:focus-visible) { background: #e4f6b6; }
+@media (max-width: 600px) {
+  body:has(#yk-consent:not([hidden])) { padding-bottom: 12rem; }
+  #yk-consent:not([hidden]) { display: block; padding: 14px; }
+  #yk-consent div { margin-top: 10px; }
+  #yk-consent button { flex: 1; }
+  #yk-privacy, #yk-studio #yk-privacy { order: 3; width: 100%; text-align: left; }
+}

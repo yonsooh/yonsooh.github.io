@@ -30,6 +30,7 @@
       }
       const hash = "#/" + page + suffix;
       if (location.hash !== hash) history.pushState(null, "", hash);
+      root.dispatchEvent(new Event("portfolio:navigate"));
       return;
     }
     const modelContent = { page, topic: topics[topic], related, reflection: range.valueAsNumber, slide, playing };
@@ -148,6 +149,7 @@
       const selected = every("[data-project]").find(b => b.dataset.project === "project-" + slug);
       showPage(name || "about", slug || "masters", work || "all");
       showTopic(Number(selected?.dataset.topic || 0), 0, work || "papers");
+      root.dispatchEvent(new Event("portfolio:navigate"));
       window.scrollTo(0, 0);
       if (name === "credentials" && ["patents", "certifications"].includes(slug)) {
         find("#" + slug).scrollIntoView({ block: "nearest" });
