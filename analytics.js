@@ -71,6 +71,8 @@
         analytics_storage: "granted", ad_storage: "denied",
         ad_user_data: "denied", ad_personalization: "denied"
       });
+      // Suppress the default document view even if the tag initializes before config.
+      tag("set", "send_page_view", false);
       tag("js", new Date());
       const [route, title] = screen();
       tag("set", { page_location: location.origin + route, page_title: title, page_referrer: referringSite() });
