@@ -2,7 +2,6 @@
 @font-face{font-family:Text;src:url(../fonts/dm-sans-latin-wght-normal.woff2);font-weight:100 1000;font-display:swap}
 @font-face{font-family:Hand;src:url(../fonts/hurricane-latin-400-normal.woff2);font-display:swap}
 *{box-sizing:border-box}
-:root{font-size:clamp(100%,min(25% + .74vw,25% + 1.52vh),175%)}
 :root{--ink:#303735;--leaf:#526724;--lime:#c9e870;--blue:#345f66;--line:#dde4df;--sage:#d9e7cf}
 body{margin:0 auto;width:min(70rem,88%);font:1.0625rem/1.62 Text,Arial,sans-serif;color:var(--ink);background:linear-gradient(57deg,transparent 35%,#fff5f568 39%,#ffffd850 43%,#d3f8ff50 47%,#eee6f833 50%,transparent 53%) no-repeat center top/100% 48.75rem}
 a{font-weight:700;color:var(--blue);text-underline-offset:.24em;text-decoration-thickness:1px}
@@ -68,6 +67,11 @@ dialog::backdrop{background:#102324c9}
 dialog img{max-height:73dvh;object-fit:contain}
 .tools{font-size:.94rem;line-height:1.25}
 body:has(dialog[open]){overflow:hidden}
+@media(min-width:1280px){
+  body{width:min(88%,clamp(70rem,55rem + 18vw,82rem))}
+  nav{gap:clamp(1.6em,2.5vw,4em)}
+  body .hero,.pair,#film{column-gap:max(6%,100% - 66rem)}
+}
 @media(max-width:760px){
   body{font-size:16px}
   header{flex-wrap:wrap;gap:.5rem;font-size:.9rem}

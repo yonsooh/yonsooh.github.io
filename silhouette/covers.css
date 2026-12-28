@@ -2,7 +2,6 @@
 @font-face{font-family:Text;src:url(../fonts/dm-sans-latin-wght-normal.woff2);font-weight:100 1000;font-display:swap}
 @font-face{font-family:Hand;src:url(../fonts/hurricane-latin-400-normal.woff2);font-display:swap}
 *{box-sizing:border-box}
-:root{font-size:clamp(100%,min(25% + .74vw,25% + 1.52vh),175%)}
 :root{--ink:#323735;--muted:#53615e;--leaf:#516527;--lime:#c6e765;--blue:#355f67;--line:#dde4df}
 [hidden]{display:none!important}
 body{margin:auto;width:min(70rem,90%);font:1rem/1.45 Text,Arial,sans-serif;color:var(--ink);
@@ -72,6 +71,12 @@ time b{display:block;font:italic 800 1.2em/1.25 Display,sans-serif;color:var(--l
 .kind{display:block;font-weight:560;font-size:.88em}
 footer{border-top:1px solid var(--line);margin-top:3.2rem;font-size:.9em}
 footer span{font:400 2em/1 Hand,cursive;color:var(--leaf)}
+@media(min-width:1280px){
+  body{width:min(90%,clamp(70rem,55rem + 18vw,82rem))}
+  nav{gap:clamp(2em,2.5vw,4em)}
+  .deck{max-width:39.25rem}
+  .list{max-width:28rem}
+}
 @media(max-width:1000px){
   .layout{gap:3%}.deck{width:53%}.track{padding:.88em .58em;font-size:.93rem;gap:3%}
   .headnote{font-size:.85rem}.headnote a{font-size:.94rem}
