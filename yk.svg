@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="14" fill="#cfed79"/>
   <ellipse cx="32" cy="34" rx="32" ry="9" transform="rotate(-30 32 34)" stroke="#546724" stroke-width="2" fill="none"/>
-  <text x="6" y="44" font-family="Arial,sans-serif" font-size="38" font-weight="900" font-style="italic" letter-spacing="-4" fill="#313332">YK</text>
+  <path fill="#313332" d="M7 19h9l3.5 10L27 19h10L22 36l-2 10h-9l2.4-11zM36 19h8l-2.3 10L51 19h9L47 32l7 14H44l-4.2-10.5L37.5 46H30z"/>
 </svg>
