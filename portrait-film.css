@@ -12,6 +12,10 @@
   src: url("./fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
 }
 
+/* Scale the public site without changing the type size of an embedded preview. */
+:root:has(#yk-studio.published) {
+  font-size: clamp(100%, min(25% + .74vw, 25% + 1.52vh), 175%);
+}
 #yk-studio {
   --ink: var(--portrait-ink, #313332);
   --body: var(--portrait-body, #444a47);
@@ -27,11 +31,11 @@
   --prism: .30;
   container-type: inline-size;
   color-scheme: light;
-  max-width: 1220px;
+  max-width: clamp(1220px, min(600px + 56vw, 162vh), 2640px);
   margin: auto;
   background: #fff;
   color: var(--ink);
-  font: 400 16px/1.5 YKText, "Malgun Gothic", sans-serif;
+  font: 400 1rem/1.5 YKText, "Malgun Gothic", sans-serif;
   text-align: left;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -61,9 +65,11 @@
       #ff8eaa45 82%, transparent 88%),
     linear-gradient(125deg, transparent 52%, #ffa99766 57%, #ffe6868c 58%,
       #acfba368 59%, #8eeafdb0 60%, #989cff7c 61%, #ebaff16b 62%, transparent 66%);
-  mask-image: radial-gradient(ellipse 42% 66% at 0% 20%, black 10%, transparent 98%),
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent),
+    radial-gradient(ellipse 42% 66% at 0% 20%, black 10%, transparent 98%),
     radial-gradient(ellipse 34% 58% at 46% 93%, black 14%, transparent 100%),
     radial-gradient(ellipse 41% 30% at 82% 7%, #000b, transparent 96%);
+  mask-composite: intersect, add, add, add;
   filter: blur(6px);
 }
 #yk-studio .exposure::after {
@@ -86,10 +92,10 @@
 #yk-studio .post-head, #yk-studio .post-foot {
   display: flex; align-items: center; justify-content: space-between;
 }
-#yk-studio header { padding: 15px 0; border-bottom: 1px solid var(--line); }
+#yk-studio header { padding: clamp(5px, 3vh - 14px, 1rem) 0; border-bottom: 1px solid var(--line); }
 #yk-studio .monogram {
   position: relative; isolation: isolate; padding-right: 5px;
-  font: italic 800 29px/1 var(--title); letter-spacing: -.09em;
+  font: italic 800 1.8125rem/1 var(--title); letter-spacing: -.09em;
 }
 #yk-studio .monogram::after {
   content: ""; position: absolute; top: 42%; left: -13%; width: 120%; height: 32%;
@@ -103,7 +109,7 @@
 }
 #yk-studio nav button[aria-pressed=true] { font-weight: 800; }
 #yk-studio nav button[aria-pressed=true]::before, #yk-studio .study-link::before {
-  content: ""; position: absolute; z-index: -1; left: -.15em; right: -.16em;
+  content: ""; position: absolute; z-index: -1; left: max(-.15em, -4px); right: max(-.16em, -4px);
   top: 53%; height: .59em; background: var(--lime); opacity: .84;
   transform: rotate(-1.2deg); clip-path: polygon(0 10%,99% 0,100% 91%,50% 97%,1% 100%);
 }
@@ -111,6 +117,26 @@
 #yk-studio .spread {
   display: grid; grid-template-columns: 55% 39%; gap: 6%; align-items: center;
   min-height: 54cqw; padding: clamp(45px, 5.7cqw, 80px) 1.2% clamp(42px, 5.5cqw, 72px) 0;
+}
+/* Give the cover the space between the header and footer. Keep natural
+   scrolling when text or browser zoom needs more room than the window. */
+@container (width >= 600px) {
+  #yk-studio.published .yk-film {
+    display: flex; flex-direction: column; min-height: 100svh;
+  }
+  #yk-studio.published #about {
+    flex: 1 0 auto; min-height: auto; padding-block: clamp(28px, 4.6vh, 6cqw);
+  }
+  #yk-studio.published footer { margin-top: auto; }
+  #yk-studio #about .print {
+    width: min(100%, max(288px, 58vh - 4rem)); justify-self: center;
+  }
+  #yk-studio #about .lockup { font-size: min(8.05cqw, max(74px, 13vh)); }
+  #yk-studio #about .question { font-size: clamp(20px, min(2.64cqw, 4.6vh), 2rem); }
+  #yk-studio.published #about .body-copy {
+    font-size: clamp(1rem, min(1.65cqw, 2.88vh), 1.2rem);
+    margin-top: clamp(10px, 6vh - 24px, 1em);
+  }
 }
 #yk-studio .lockup { position: relative; isolation: isolate; padding-top: .81em; font-size: 8.05cqw; }
 #yk-studio .script {
@@ -123,11 +149,11 @@
   color: var(--ink); margin-left: -.035em;
 }
 #yk-studio .kicker {
-  font-weight: 620; font-size: clamp(11px, 1.32cqw, 15px); letter-spacing: .21em;
-  color: var(--leaf); text-transform: uppercase; margin: 1.1em 0 2.45em;
+  font-weight: 620; font-size: clamp(11px, 1.32cqw, .9375rem); letter-spacing: .21em;
+  color: var(--leaf); text-transform: uppercase; margin: 1.1em 0 clamp(1em, 8vh - 34px, 2.45em);
 }
 #yk-studio .kicker span { margin: 0 .28em; }
-#yk-studio .question { max-width: 29ch; font-size: clamp(20px, 2.64cqw, 32px); font-weight: 650; line-height: 1.25; letter-spacing: -.04em; text-wrap: pretty; }
+#yk-studio .question { max-width: 29ch; font-weight: 650; line-height: 1.25; letter-spacing: -.04em; text-wrap: pretty; }
 #yk-studio .question mark { white-space: nowrap; }
 #yk-studio mark {
   color: inherit; padding: 0 .1em; box-decoration-break: clone; -webkit-box-decoration-break: clone;
@@ -137,8 +163,9 @@
   font-size: clamp(15px, 1.85cqw, 21px); color: var(--body); margin-top: 1em;
   max-width: 39ch; line-height: 1.55; text-wrap: pretty;
 }
-#yk-studio .links { justify-content: flex-start; flex-wrap: wrap; gap: 0 clamp(16px,2.5cqw,30px); margin-top: 1.6cqw; font-size: clamp(14px,1.6cqw,17px); }
-#yk-studio .links.profiles { margin-top: 0; font-size: clamp(14px,1.45cqw,16px); }
+#yk-studio .links { justify-content: flex-start; flex-wrap: wrap; gap: 0 clamp(16px,2.5cqw,1.875rem); margin-top: min(1.6cqw, 2.3vh); font-size: clamp(14px,1.6cqw,1.0625rem); }
+#yk-studio .links.profiles { margin-top: 0; font-size: clamp(14px,1.45cqw,1rem); }
+#yk-studio .links > * { min-height: max(44px, 2.65em); }
 #yk-studio .links.profiles a {
   gap: .35em; white-space: nowrap; text-decoration: underline;
   text-decoration-color: color-mix(in srgb,currentColor 50%,transparent); text-underline-offset: .25em;
@@ -163,10 +190,10 @@
 #yk-studio .links a { color: var(--blue); gap: .22em; }
 #yk-studio .links span { font-size: 1.26em; }
 #yk-studio footer {
-  padding: 17px 0; gap: 6px 18px; flex-wrap: wrap; border-top: 1px solid var(--line);
-  color: var(--body); font-size: clamp(12px,1.42cqw,16px); font-weight: 500;
+  padding: clamp(5px, 3vh - 14px, 1rem) 0; gap: 6px 18px; flex-wrap: wrap; border-top: 1px solid var(--line);
+  color: var(--body); font-size: clamp(12px,1.42cqw,1rem); font-weight: 500;
 }
-#yk-studio footer span:last-child { font: 400 29px/1 var(--hand); color: var(--leaf); transform: rotate(-5deg); }
+#yk-studio footer span:last-child { font: 400 1.8125rem/1 var(--hand); color: var(--leaf); transform: rotate(-5deg); }
 
 /* Tape is clipped at both ends. Texture belongs to the tape, leaving the sheet white. */
 #yk-studio .print, #yk-studio .post {
@@ -191,7 +218,7 @@
 #yk-studio .exposure .choose { background: var(--sage); font-weight: 600; }
 #yk-studio .exposure img:not([src]), #yk-studio img[src] + .choose { display: none; }
 #yk-studio .print figcaption {
-  text-align: center; font: 400 clamp(29px,3.7cqw,46px)/1.1 var(--hand);
+  text-align: center; font: 400 clamp(29px,3.7cqw,2.875rem)/1.1 var(--hand);
   padding-top: .32em; color: var(--ink);
 }
 
@@ -202,7 +229,7 @@
 #yk-studio .topics { margin-top: 3cqw; }
 #yk-studio .topics button {
   display: block; width: 100%; text-align: left; text-wrap: balance;
-  padding: .87em 0; font-size: clamp(16px, 2.05cqw, 24px); border-top: 1px solid var(--line);
+  padding: .87em 0; font-size: clamp(16px, 2.05cqw, 1.5rem); border-top: 1px solid var(--line);
   font-weight: 560; letter-spacing: -.025em;
 }
 #yk-studio .topics button:has(b) { padding-left: 2.3em; }
@@ -211,23 +238,23 @@
 #yk-studio .topics button:hover span { color: var(--leaf); }
 #yk-studio .topics [aria-pressed=true] span { background: linear-gradient(transparent 50%, var(--lime) 50% 92%,transparent 92%); font-weight: 800; }
 #yk-studio .work-jump {
-  display: block; text-align: left; font-weight: 680; color: var(--blue); font-size: clamp(14px,1.6cqw,18px);
+  display: block; text-align: left; font-weight: 680; color: var(--blue); font-size: clamp(14px,1.6cqw,1.125rem);
   width: 100%; border-top: 1px solid var(--line); padding-top: .7em;
 }
 #yk-studio .work-jump:hover { text-decoration: underline; text-underline-offset: 4px; }
 #yk-studio .post { transform: rotate(1deg); padding-bottom: 0; }
 #yk-studio .post::before { left: 32%; top: -3.8%; background-color: var(--sage); transform: rotate(-4deg); }
-#yk-studio .post-head { padding: 1.4em 0 .85em; font-size: clamp(12px, 1.5cqw, 16px); }
+#yk-studio .post-head { padding: 1.4em 0 .85em; font-size: clamp(12px, 1.5cqw, 1rem); }
 #yk-studio .post-head span { color: var(--blue); }
-#yk-studio .post-foot { font-size: 13px; color: var(--leaf); font-weight: 700; }
+#yk-studio .post-foot { font-size: 0.8125rem; color: var(--leaf); font-weight: 700; }
 #yk-studio .post-foot button { min-width: 44px; font-size: 24px; color: var(--ink); }
-#yk-studio .post-foot .auto { font-size: 13px; font-weight: 650; color: var(--leaf); }
+#yk-studio .post-foot .auto { font-size: 0.8125rem; font-weight: 650; color: var(--leaf); }
 #yk-studio .counter { margin-right: auto; }
 
 /* Project-specific results reuse the same lists and media as the full archives. */
 #yk-studio #related { grid-column: 1 / -1; min-width: 0; scroll-margin-top: 18px; }
 #yk-studio #project-title {
-  max-width: 46ch; text-wrap: balance; font: 760 clamp(20px,2.7cqw,32px)/1.18 YKText,sans-serif;
+  max-width: 46ch; text-wrap: balance; font: 760 clamp(20px,2.7cqw,2rem)/1.18 YKText,sans-serif;
   letter-spacing: -.035em; margin-bottom: .5em;
 }
 #yk-studio .related-controls, #yk-studio .related-controls > div {
@@ -235,16 +262,16 @@
 }
 #yk-studio .related-controls { justify-content: space-between; margin-bottom: 8px; }
 #yk-studio .related-controls button {
-  display: inline-flex; align-items: center; gap: .45em; font-weight: 650; font-size: clamp(14px,1.8cqw,19px);
+  display: inline-flex; align-items: center; gap: .45em; font-weight: 650; font-size: clamp(14px,1.8cqw,1.1875rem);
 }
 #yk-studio .related-controls b { color: var(--leaf); font: italic 800 .92em/1 var(--title); }
 #yk-studio .related-controls [aria-pressed=true] {
   background: linear-gradient(transparent 54%, var(--lime) 54% 78%, transparent 78%);
   font-weight: 800;
 }
-#yk-studio .related-controls .all-records { display: block; font-size: 14px; color: var(--blue); }
+#yk-studio .related-controls .all-records { display: block; font-size: 0.875rem; color: var(--blue); }
 #yk-studio .related-controls button:hover { color: var(--leaf); }
-#yk-studio .no-records { font-size: clamp(14px,1.6cqw,18px); color: var(--body); }
+#yk-studio .no-records { font-size: clamp(14px,1.6cqw,1.125rem); color: var(--body); }
 #yk-studio .project-info { max-width: 74ch; margin-bottom: 1em; color: var(--body); }
 #yk-studio .project-info strong { color: var(--leaf); }
 #yk-studio .project-info p { margin-top: .5em; }
@@ -272,31 +299,31 @@
 #yk-studio .dance .activity-print::before { background-color: var(--sky); transform: rotate(-8deg); }
 #yk-studio .activity .activity-print, #yk-studio .activity .activity-print::before { background-blend-mode: soft-light, normal; }
 #yk-studio .dance .activity-print span { font: 400 5.6cqw/1 var(--hand); letter-spacing: normal; transform: rotate(-14deg); }
-#yk-studio .activity .activity-meta { color: var(--leaf); font-size: max(.875rem,1.5cqw); font-weight: 700; margin-bottom: .55em; }
-#yk-studio .activity h3 { font: italic 800 clamp(24px,3.4cqw,42px)/1.14 var(--title); letter-spacing: -.04em; }
+#yk-studio .activity .activity-meta { color: var(--leaf); font-size: clamp(.875rem,1.5cqw,1.15rem); font-weight: 700; margin-bottom: .55em; }
+#yk-studio .activity h3 { font: italic 800 clamp(24px,3.4cqw,2.625rem)/1.14 var(--title); letter-spacing: -.04em; }
 #yk-studio .activity .activity-role { margin: .55em 0 .85em; font-weight: 680; color: var(--blue); }
 #yk-studio .activity-description p { max-width: 62ch; margin-bottom: .6em; color: var(--body); }
 #yk-studio .activity summary { padding: 12px 0; font-weight: 700; }
-#yk-studio .activity .year h3 { font-size: clamp(23px, 3cqw, 33px); }
+#yk-studio .activity .year h3 { font-size: clamp(23px, 3cqw, 2.0625rem); }
 
 /* Printed manuscript list, conference timeline and awards. */
 #yk-studio .archive { padding: 4cqw 0; min-height: 54cqw; }
-#yk-studio .archive .lockup { font-size: clamp(44px, 6.6cqw, 86px); margin-bottom: .55em; }
+#yk-studio .archive .lockup { font-size: clamp(44px, 6.6cqw, 5.375rem); margin-bottom: .55em; }
 #yk-studio ol { list-style: none; }
 #yk-studio .year { display: grid; grid-template-columns: 17% minmax(0,1fr); position: relative; }
 #yk-studio .year h3 {
-  color: color-mix(in srgb, var(--leaf) 67%, var(--blue)); padding-top: 17px;
-  font: italic 800 clamp(26px, 3.9cqw,46px)/1 var(--title); letter-spacing: -.04em;
+  color: color-mix(in srgb, var(--leaf) 67%, var(--blue)); padding-top: 1.0625rem;
+  font: italic 800 clamp(26px, 3.9cqw,2.875rem)/1 var(--title); letter-spacing: -.04em;
 }
-#yk-studio .record { padding: 20px 0; }
+#yk-studio .record { padding: 1.25rem 0; }
 #yk-studio .record-body { min-width: 0; }
-#yk-studio .record h4 { margin: 0; color: var(--ink); font: 690 clamp(17px,2.06cqw,23px)/1.29 YKText,sans-serif; letter-spacing: -.024em; text-wrap: pretty; }
-#yk-studio .record p { margin-top: .44em; font-size: clamp(14px,1.6cqw,18px); color: var(--body); line-height: 1.48; }
+#yk-studio .record h4 { margin: 0; color: var(--ink); font: 690 clamp(17px,2.06cqw,1.4375rem)/1.29 YKText,sans-serif; letter-spacing: -.024em; text-wrap: pretty; }
+#yk-studio .record p { margin-top: .44em; font-size: clamp(14px,1.6cqw,1.125rem); color: var(--body); line-height: 1.48; }
 #yk-studio .record.open mark { background: linear-gradient(transparent 42%, var(--lime) 42% 95%, transparent 95%); }
 #yk-studio .years a:hover, #yk-studio .paper-actions button:hover { text-decoration: underline; text-underline-offset: 4px; }
 #yk-studio .years:not(.talks) .year, #yk-studio .years:not(.talks) .record + .record { border-top: 1px solid var(--line); }
 #yk-studio .papers .record { padding-bottom: 8px; }
-#yk-studio .paper-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 20px; font-weight: 680; color: var(--blue); font-size: 14px; }
+#yk-studio .paper-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 20px; font-weight: 680; color: var(--blue); font-size: 0.875rem; }
 #yk-studio .paper-actions > * { display: inline-flex; align-items: center; gap: .4em; }
 #yk-studio .paper-actions .reveal { color: var(--leaf); }
 #yk-studio .award-meta {
@@ -309,8 +336,8 @@
 #yk-studio .project-link { text-decoration: underline; text-underline-offset: .23em; }
 #yk-studio .activity-description .patent-link { margin-right: 1em; margin-top: .5em; }
 #yk-studio .award-meta span, #yk-studio .award-parts span { color: var(--leaf); font-weight: 700; font-variant-numeric: tabular-nums; }
-#yk-studio .years summary { font-size: 14px; font-weight: 680; padding: 12px 0; }
-#yk-studio .award-parts li { display: flex; gap: 4px 16px; flex-wrap: wrap; align-items: baseline; font-size: 14px; padding: 6px 0; }
+#yk-studio .years summary { font-size: 0.875rem; font-weight: 680; padding: 12px 0; }
+#yk-studio .award-parts li { display: flex; gap: 4px 16px; flex-wrap: wrap; align-items: baseline; font-size: 0.875rem; padding: 6px 0; }
 #yk-studio .award-parts strong { font-weight: 550; }
 #yk-studio .expand-sign::after { content: "+"; font: 500 1.25em/1 YKText,sans-serif; }
 #yk-studio .pinned .expand-sign::after { content: "−"; }
@@ -319,16 +346,16 @@
   content: ""; position: absolute; left: var(--spine); transform: translateX(-50%); pointer-events: none;
 }
 #yk-studio .talks .year::before { background: var(--sage); width: 3px; top: 0; bottom: 0; }
-#yk-studio .talks .year:first-child::before { top: 32px; }
+#yk-studio .talks .year:first-child::before { top: 2rem; }
 #yk-studio .talks .year::after {
   width: 16px; height: 16px; border-radius: 50%; background: color-mix(in srgb, var(--leaf) 36%, white);
-  box-shadow: 0 0 0 5px #f0f3ec; top: clamp(23px,1.95cqw + 9px,32px);
+  box-shadow: 0 0 0 5px #f0f3ec; top: clamp(23px,1.95cqw + .5625rem,2rem);
 }
 #yk-studio .talks .year:has(.open)::after { background: var(--lime); }
-#yk-studio .talks .record { display: grid; grid-template-columns: minmax(104px,15%) minmax(0,1fr); gap: .6em; align-items: start; }
+#yk-studio .talks .record { display: grid; grid-template-columns: minmax(6.5rem,15%) minmax(0,1fr); gap: .6em; align-items: start; }
 #yk-studio .talk-meta { display: flex; flex-direction: column; align-items: start; }
-#yk-studio :is(.slides-link,.conference-link,.patent-link) { display: inline-flex; align-items: center; color: var(--blue); font-size: 14px; font-weight: 680; white-space: nowrap; }
-#yk-studio .talks time { color: var(--leaf); font: 800 clamp(19px,2.35cqw,28px)/1.16 YKText,sans-serif; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+#yk-studio :is(.slides-link,.conference-link,.patent-link) { display: inline-flex; align-items: center; color: var(--blue); font-size: 0.875rem; font-weight: 680; white-space: nowrap; }
+#yk-studio .talks time { color: var(--leaf); font: 800 clamp(19px,2.35cqw,1.75rem)/1.16 YKText,sans-serif; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 #yk-studio .talks .reveal { width: 100%; text-align: left; display: flex; align-items: start; gap: 1em; min-height: 0; letter-spacing: inherit; }
 #yk-studio .talks .expand-sign { margin-left: auto; color: var(--leaf); }
 #yk-studio .talks .record p { padding-right: 2em; }
@@ -336,7 +363,7 @@
 #yk-studio .open .fold { grid-template-rows: 1fr; }
 #yk-studio .clip { overflow: hidden; min-height: 0; }
 #yk-studio .preview { margin: 16px 0 4px; background: white; border: 1px solid var(--line); }
-#yk-studio .papers .preview { margin: 0 0 12px; max-width: 550px; border: 1px solid var(--line); }
+#yk-studio .papers .preview { margin: 0 0 12px; max-width: 34.375rem; border: 1px solid var(--line); }
 @media (prefers-reduced-motion: reduce) {
   #yk-studio .fold { transition: none; }
 }
@@ -375,7 +402,7 @@
 #yk-studio .return-study { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
 #yk-studio .study-controls { margin-bottom: .7em; }
 #yk-studio .study-controls > div { width: 100%; justify-content: space-between; gap: 0 .65cqw; flex-wrap: nowrap; }
-#yk-studio .study-controls button { font-size: clamp(13px,1.46cqw,17px); gap: .28em; white-space: nowrap; }
+#yk-studio .study-controls button { font-size: clamp(13px,1.46cqw,1.0625rem); gap: .28em; white-space: nowrap; }
 #yk-studio .study-controls select {
   display: none; min-height: 44px; width: 100%; background: transparent;
   font: 700 1rem/1.4 YKText,sans-serif; color: var(--ink);
@@ -414,10 +441,10 @@
 }
 #yk-studio .study-projects button {
   display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%;
-  padding: 26px 3px 24px; gap: 18px; outline-offset: -3px; user-select: none;
+  padding: 1.625rem 3px 1.5rem; gap: 1.125rem; outline-offset: -3px; user-select: none;
 }
 #yk-studio .study-projects .activity-print {
-  --tilt: -3deg; --paper: var(--sky); width: clamp(102px,61cqw,144px);
+  --tilt: -3deg; --paper: var(--sky); width: clamp(102px,61cqw,9rem);
   border-width: clamp(4px,2.6cqw,7px); transform: rotate(var(--tilt));
   background-blend-mode: soft-light, normal;
 }
@@ -437,14 +464,14 @@
 #yk-studio .study-projects .campus-project:nth-child(3n+1) .activity-print { --paper: #e5edd4; color: var(--leaf); }
 #yk-studio .study-projects [aria-expanded=true] .project-name { background: linear-gradient(transparent 60%,var(--lime) 60% 90%,transparent 90%); }
 #yk-studio .project-note:not(:empty) { padding: 1.15em 0 1.75em; border-top: 1px dashed var(--line); }
-#yk-studio .project-note :is(h4,h5) { margin: 0; letter-spacing: -.03em; line-height: 1.2; font-size: clamp(20px,2.25cqw,26px); }
+#yk-studio .project-note :is(h4,h5) { margin: 0; letter-spacing: -.03em; line-height: 1.2; font-size: clamp(20px,2.25cqw,1.625rem); }
 #yk-studio .preview-bar { margin-bottom: .6em; }
 #yk-studio .sub-copy { flex: 1; min-width: 0; }
 #yk-studio .sub-copy h5 { margin-bottom: .32em; }
 #yk-studio .project-note .sub-copy .year { display: block; }
 #yk-studio .project-note .sub-copy .year > h3 { display: none; }
 #yk-studio .project-note .sub-copy .record h4 { font-size: 1.05em; margin-top: .25em; }
-#yk-studio .project-note h4 { font-size: clamp(25px,3cqw,34px); }
+#yk-studio .project-note h4 { font-size: clamp(25px,3cqw,2.125rem); }
 #yk-studio .preview-bar, #yk-studio .preview-row, #yk-studio .sub-preview {
   display: flex; gap: 2em; justify-content: space-between; align-items: center;
 }
@@ -454,7 +481,7 @@
 #yk-studio .sub-options { display: flex; gap: .1em 1.35em; flex-wrap: wrap; margin: .8em 0 1em; border-bottom: 1px solid var(--line); }
 #yk-studio .sub-options button { font-weight: 700; min-height: 44px; border-bottom: 3px solid transparent; }
 #yk-studio .sub-options [aria-pressed=true] { border-color: var(--lime); color: var(--leaf); }
-#yk-studio .sub-photo { width: min(32%,280px); height: 172px; object-fit: contain; background: #f6f7f4; }
+#yk-studio .sub-photo { width: min(32%,17.5rem); height: 10.75rem; object-fit: contain; background: #f6f7f4; }
 #yk-studio .deck {
   flex: 0 0 52%; margin: 0; min-width: 0; border: 1px solid var(--line); background: white;
 }
@@ -466,12 +493,12 @@
 #yk-studio .assignment { width: 100%; margin-top: 1em; font-size: .9em; }
 #yk-studio .gallery .post-foot { padding: 0 12px; gap: 6px; font-variant-numeric: tabular-nums; }
 #yk-studio .gallery .post-foot button { min-height: 44px; font-size: 21px; }
-#yk-studio .gallery .post-foot .auto { font-size: 14px; }
+#yk-studio .gallery .post-foot .auto { font-size: 0.875rem; }
 #yk-studio .frame-stage { background: white; }
 #yk-studio .media-choices {
   display: flex; justify-content: center; align-items: center; gap: 0 1em;
   flex-wrap: wrap; border-bottom: 1px solid var(--line); padding: 0 6px;
-  font-size: clamp(12px, 1.35cqw, 15px);
+  font-size: clamp(12px, 1.35cqw, 0.9375rem);
 }
 #yk-studio .media-choices button {
   color: var(--blue); font-weight: 600; border-bottom: 3px solid transparent;
@@ -494,7 +521,7 @@
 #yk-studio .post .frame-image { aspect-ratio: 16/10; }
 #yk-studio .papers .frame-image { aspect-ratio: auto; max-height: 58vh; }
 #yk-studio .frame-caption {
-  text-align: left; padding: 12px 14px 8px; line-height: 1.38; font-size: clamp(15px,1.6cqw,18px);
+  text-align: left; padding: 12px 14px 8px; line-height: 1.38; font-size: clamp(15px,1.6cqw,1.125rem);
   color: var(--ink); border-top: 1px solid var(--line); font-weight: 650;
 }
 #yk-studio .post .frame-caption { min-height: 6.1em; padding-inline: 0; }
@@ -524,7 +551,7 @@
 @media (max-height: 520px) {
   #yk-studio .frame-dialog .frame-image { max-height: calc(96dvh - 92px); }
   #yk-studio .frame-dialog .frame-caption:not(.paper-caption) { display: none; }
-  #yk-studio .frame-dialog .paper-caption { font-size: 14px; padding-block: 6px; }
+  #yk-studio .frame-dialog .paper-caption { font-size: 0.875rem; padding-block: 6px; }
   #yk-studio .frame-dialog:has(.paper-caption) .frame-stage:not(.magnified) .frame-image {
     max-height: max(120px, calc(96dvh - 185px));
   }
@@ -554,8 +581,8 @@
   --paper: #e5e0ee; color: #584d72; --tilt: 4deg;
 }
 #yk-studio .study-projects [data-research=project-vtdc] .activity-print::before { background-color: var(--sky); }
-#yk-studio .study-projects .mouse .activity-print span { font-size: clamp(38px,22cqw,52px); }
-#yk-studio .study-projects .dance .activity-print span { font-size: clamp(28px,16cqw,39px); }
+#yk-studio .study-projects .mouse .activity-print span { font-size: clamp(38px,22cqw,3.25rem); }
+#yk-studio .study-projects .dance .activity-print span { font-size: clamp(28px,16cqw,2.4375rem); }
 #yk-studio .project-name {
   max-width: 100%; font-size: clamp(.85rem,7.2cqw,1.1rem); font-weight: 700;
   letter-spacing: -.02em; line-height: 1.27; text-wrap: balance;
@@ -651,10 +678,7 @@ body:has(#yk-studio .photo-view[open]) { overflow: hidden; }
 
 @container (max-width: 900px) {
   #yk-studio header { padding: 7px 0; }
-  #yk-studio nav {
-    display: grid; grid-template-columns: repeat(4,max-content); justify-items: start;
-    gap: 0 clamp(16px, 3cqw, 32px);
-  }
+  #yk-studio nav { gap: 1.7cqw; }
 }
 @container (max-width: 780px) {
   #yk-studio .controls { gap: 6px 12px; }
@@ -674,7 +698,7 @@ body:has(#yk-studio .photo-view[open]) { overflow: hidden; }
   #yk-studio .menu-toggle[aria-expanded=true] i::after { transform: translateY(-3.5px) rotate(-45deg); }
   #yk-studio .menu-toggle[aria-expanded=false] + nav { display: none; }
   #yk-studio nav {
-    width: 100%; grid-template-columns: 47% 1fr; grid-template-rows: repeat(4,auto);
+    display: grid; justify-items: start; width: 100%; grid-template-columns: 47% 1fr; grid-template-rows: repeat(4,auto);
     grid-auto-flow: column; gap: 0; padding-top: 8px; margin-top: 6px; border-top: 1px solid var(--line);
   }
   #yk-studio nav button { font-size: clamp(.875rem, 3.8cqw, 1rem); white-space: normal; text-align: left; }
@@ -687,13 +711,8 @@ body:has(#yk-studio .photo-view[open]) { overflow: hidden; }
   #yk-studio .activity-print span { font-size: 11cqw; }
   #yk-studio .dance .activity-print span { font-size: 8cqw; }
   #yk-studio :is(#extracurricular, #credentials) .lockup { font-size: 10cqw; }
-  #yk-studio .spread { grid-template-columns: minmax(0,1fr); padding: 28px 0 32px; gap: 38px; }
-  #yk-studio .lockup { font-size: 14.65cqw; }
-  #yk-studio .kicker { letter-spacing: .15em; margin: 12px 0 24px; }
-  #yk-studio .question { font-size: clamp(20px,5.5cqw,27px); }
-  #yk-studio .body-copy { margin-top: 10px; font-size: clamp(15px,4cqw,18px); }
-  #yk-studio .print, #yk-studio .post { width: min(91%,390px); justify-self: center; padding: 2.6cqw; }
-  #yk-studio .print figcaption { font-size: clamp(31px,8cqw,42px); }
+  #yk-studio #research { grid-template-columns: minmax(0,1fr); padding: 28px 0 32px; gap: 38px; }
+  #yk-studio .post { width: min(91%,390px); justify-self: center; padding: 2.6cqw; }
   #yk-studio #research .lockup { font-size: 12cqw; }
   #yk-studio .topics { margin-top: 22px; }
   #yk-studio .topics button { font-size: 17px; }
@@ -717,6 +736,15 @@ body:has(#yk-studio .photo-view[open]) { overflow: hidden; }
   #yk-studio .controls { font-size: 12px; }
   #yk-studio #modes, #yk-studio .actions { gap: 10px; }
   #yk-studio .actions .choose { padding: 0 12px; }
+}
+@container (width < 600px) {
+  #yk-studio #about { grid-template-columns: minmax(0,1fr); padding: 28px 0 32px; gap: 38px; }
+  #yk-studio #about .lockup { font-size: 14.65cqw; }
+  #yk-studio .kicker { letter-spacing: .15em; margin: 12px 0 24px; }
+  #yk-studio .question { font-size: clamp(20px,5.5cqw,27px); }
+  #yk-studio .body-copy { margin-top: 10px; font-size: clamp(15px,4cqw,18px); }
+  #yk-studio .print { width: min(91%,390px); justify-self: center; padding: 2.6cqw; }
+  #yk-studio .print figcaption { font-size: clamp(31px,8cqw,42px); }
 }
 @container (max-width: 380px) {
   #yk-studio .all-records span { display: none; }

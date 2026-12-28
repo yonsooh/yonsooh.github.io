@@ -2,10 +2,11 @@
 @font-face{font-family:Text;src:url(../fonts/dm-sans-latin-wght-normal.woff2);font-weight:100 1000;font-display:swap}
 @font-face{font-family:Hand;src:url(../fonts/hurricane-latin-400-normal.woff2);font-display:swap}
 *{box-sizing:border-box}
+:root{font-size:clamp(100%,min(25% + .74vw,25% + 1.52vh),175%)}
 :root{--ink:#323735;--muted:#53615e;--leaf:#516527;--lime:#c6e765;--blue:#355f67;--line:#dde4df}
 [hidden]{display:none!important}
-body{margin:auto;width:min(1120px,90%);font:16px/1.45 Text,Arial,sans-serif;color:var(--ink);
-  background:linear-gradient(53deg,transparent 39%,#ffece969 42%,#fffad955 45%,#e4faed4a 48%,#d3f8ff57 50%,#f1daf733 54%,transparent 57%) center top/100% 820px no-repeat}
+body{margin:auto;width:min(70rem,90%);font:1rem/1.45 Text,Arial,sans-serif;color:var(--ink);
+  background:linear-gradient(53deg,transparent 39%,#ffece969 42%,#fffad955 45%,#e4faed4a 48%,#d3f8ff57 50%,#f1daf733 54%,transparent 57%) center top/100% 51.25rem no-repeat}
 a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
 button{background:none;border:0;padding:0}
 a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
@@ -16,8 +17,8 @@ header{border-bottom:1px solid var(--line)}
 nav{gap:2em}
 .back{font:italic 800 1.25rem Display,sans-serif;letter-spacing:-.045em}
 header a:hover,footer a:hover,.years [aria-pressed=true],h2{background:linear-gradient(transparent 59%,var(--lime) 59% 84%,transparent 84%)}
-.mast{padding:clamp(72px,8.5vw,103px) 0 clamp(40px,5vw,58px);align-items:flex-end}
-h1{font:italic 800 clamp(68px,8vw,100px)/.94 Display,Arial,sans-serif;letter-spacing:-.064em;position:relative;margin-left:-.035em}
+.mast{padding:clamp(72px,8.5vw,6.4375rem) 0 clamp(40px,5vw,3.625rem);align-items:flex-end}
+h1{font:italic 800 clamp(68px,8vw,6.25rem)/.94 Display,Arial,sans-serif;letter-spacing:-.064em;position:relative;margin-left:-.035em}
 h1 span{position:absolute;left:.38em;bottom:.57em;z-index:-1;white-space:nowrap;
   transform:rotate(-7deg);font:400 .99em/1 Hand,cursive;color:#b6d851;letter-spacing:0}
 .headnote{text-align:right;font-size:.93rem;color:var(--muted)}
@@ -33,7 +34,7 @@ h1 span{position:absolute;left:.38em;bottom:.57em;z-index:-1;white-space:nowrap;
 iframe,.poster,.poster img{display:block;width:100%;height:100%;border:0;object-fit:cover}
 .poster{position:relative}
 .poster::before,.poster::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
-.poster::before{width:clamp(52px,6vw,72px);aspect-ratio:1;background:#ffffffed;border-radius:50%;box-shadow:0 2px 18px #14271d40}
+.poster::before{width:clamp(52px,6vw,4.5rem);aspect-ratio:1;background:#ffffffed;border-radius:50%;box-shadow:0 2px 18px #14271d40}
 .poster::after{border:13px solid transparent;border-left:20px solid #27332f;transform:translate(-17%,-50%)}
 .poster:hover::before{background:var(--lime)}
 .caption{padding:.35rem .35rem .35rem .75rem;font-weight:650;color:var(--muted)}
@@ -44,16 +45,16 @@ iframe,.poster,.poster img{display:block;width:100%;height:100%;border:0;object-
 .controls button:disabled{opacity:.26;cursor:default}
 .notes{padding:1.65em .6em .5em}
 .credit-line{justify-content:flex-start;gap:.15em .85em;flex-wrap:wrap}
-h2{font-size:clamp(26px,3vw,38px);font-weight:800;line-height:1.12;letter-spacing:-.05em;background-size:100% 117%}
+h2{font-size:clamp(26px,3vw,2.375rem);font-weight:800;line-height:1.12;letter-spacing:-.05em;background-size:100% 117%}
 #by{color:var(--muted);font-weight:630;font-size:1.15rem}
 #details{color:var(--muted);margin:.58em 0}
 #external{display:inline-block;color:var(--blue);font-weight:750;font-size:.93em}
 .list{min-width:0;flex:1}
 .years{gap:.1rem;border-bottom:1px solid var(--line);padding-bottom:.65rem}
-.years button{position:relative;font-weight:700;font-size:clamp(13px,1.25vw,16px);line-height:2.25;padding:0 .18em}
+.years button{position:relative;font-weight:700;font-size:clamp(13px,1.25vw,1rem);line-height:2.25;padding:0 .18em}
 .years button::after{content:"";position:absolute;inset:-4px 0}
 .years button:hover{color:var(--leaf)}
-ol{list-style:none;padding:0;max-height:clamp(420px,44vw,504px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#bdcbb3 transparent}
+ol{list-style:none;padding:0;max-height:clamp(420px,44vw,31.5rem);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#bdcbb3 transparent}
 .track{display:grid;grid-template-columns:29% 1fr auto;gap:4%;align-items:center;font-size:.98rem;
   padding:1em .65em;border-bottom:1px solid var(--line)}
 .track:focus-visible{outline-offset:-3px}
